@@ -25,7 +25,7 @@ export interface Spot {
  * rects, so a title that slides or scales in does not skew it. Re-measured
  * when fonts load and whenever the root changes size.
  */
-export function useNameSpot(word: RefObject<HTMLElement | null>, root: RefObject<HTMLElement | null>) {
+export function useNameSpot(word: RefObject<HTMLElement | null>, root: RefObject<HTMLElement | null>, depsKey?: string) {
   const [spot, setSpot] = useState<Spot | null>(null);
   useEffect(() => {
     const measure = () => {
@@ -44,10 +44,15 @@ export function useNameSpot(word: RefObject<HTMLElement | null>, root: RefObject
       setSpot({ x: x + w.offsetWidth / 2, y, w: w.offsetWidth });
     };
     measure();
+    const raf = requestAnimationFrame(measure);
     document.fonts?.ready.then(measure);
     const ro = new ResizeObserver(measure);
     if (root.current) ro.observe(root.current);
-    return () => ro.disconnect();
-  }, [word, root]);
+    if (word.current) ro.observe(word.current);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [word, root, depsKey]);
   return spot;
 }

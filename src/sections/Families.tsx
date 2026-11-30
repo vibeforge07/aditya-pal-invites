@@ -2,18 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationControls, useTransform, type MotionValue } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { glide } from '../lib/glide';
-import { invite } from '../content/invite';
+import { invite, type FamilyRow } from '../content/invite';
 import { Img, useIsDesktop } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
 import { TuniLights } from '../components/TuniLights';
 import { visit } from '../components/Prajapati';
 import { shower } from '../components/Petals';
+import { useLang } from '../lib/lang';
 import './Families.css';
 
 type Side = 'bride' | 'groom';
 type Pt = { x: number; y: number };
 
-const CAPTION: Record<Side, string> = { bride: 'কনেপক্ষ', groom: 'বরপক্ষ' };
 const THREAD: [number, number] = [0.46, 0.6];
 const TIE: [number, number] = [0.58, 0.66];
 const STEPS = 4;
@@ -38,17 +38,21 @@ function offsetIn(el: HTMLElement, root: HTMLElement): Pt | null {
 function Family({
   side,
   p,
+  caption,
   onTap,
 }: {
   side: Side;
   p: MotionValue<number>;
+  caption: string;
   onTap: (side: Side, el: HTMLElement | null) => void;
 }) {
-  const rows = invite.families[side];
+  const { lang } = useLang();
+  const rows = invite[lang].families[side];
   const fig = useRef<HTMLButtonElement>(null);
   const hop = useAnimationControls();
-  const dir = side === 'bride' ? -1 : 1;
-  const [a, b] = side === 'bride' ? [0.05, 0.3] : [0.11, 0.36];
+  // Groom's side invites first on the left; Bride's side joins from the right.
+  const dir = side === 'groom' ? -1 : 1;
+  const [a, b] = side === 'groom' ? [0.05, 0.3] : [0.11, 0.36];
   const walk = useWindow(p, a, b);
   const x = useTransform(walk, [0, 1], [`${dir * 64}vw`, '0vw']);
   const opacity = useTransform(walk, [0, 0.12], [0, 1]);
@@ -91,36 +95,32 @@ function Family({
         <span className="fm-hand" data-hand="" />
       </div>
       <motion.p className="fm-caption" style={{ opacity: capO }}>
-        {CAPTION[side]}
+        {caption}
       </motion.p>
     </motion.div>
   );
 }
 
 function Names({ side, opacity }: { side: Side; opacity: MotionValue<number> }) {
-  const rows = invite.families[side];
+  const { lang } = useLang();
+  const rows: readonly FamilyRow[] = invite[lang].families[side];
   const y = useTransform(opacity, [0, 1], [12, 0]);
   return (
     <motion.dl className={`fm-names fm-names-${side}`} style={{ opacity, y }}>
-      {rows.map((r, i) => {
-        // কল্যাণীয়া তিতলি: the blessing small, the name big
-        const cut = i === 0 ? r.value.indexOf(' ') : -1;
-        return (
-          <div key={r.label} className={`fm-row ${i === 0 ? 'fm-row-main' : ''}`}>
-            <dt>{r.label}</dt>
-            <dd>
-              {cut > 0 ? (
-                <>
-                  <span className="fm-honor">{r.value.slice(0, cut)}</span>{' '}
-                  <span className="fm-given">{r.value.slice(cut + 1)}</span>
-                </>
-              ) : (
-                r.value
-              )}
-            </dd>
-          </div>
-        );
-      })}
+      {rows.map((r, i) => (
+        <div key={`${side}-${i}`} className={`fm-row ${i === 0 ? 'fm-row-main' : ''}`}>
+          <dt>{r.label}</dt>
+          <dd>
+            {r.honor ? (
+              <>
+                <span className="fm-honor">{r.honor}</span> <span className="fm-given">{r.value}</span>
+              </>
+            ) : (
+              <span className={i === 0 ? 'fm-given' : undefined}>{r.value}</span>
+            )}
+          </dd>
+        </div>
+      ))}
     </motion.dl>
   );
 }
@@ -132,7 +132,8 @@ function Names({ side, opacity }: { side: Side; opacity: MotionValue<number> }) 
  * and a red-and-gold thread ties one house to the other.
  */
 export function Families() {
-  const t = invite.families;
+  const { lang } = useLang();
+  const t = invite[lang].families;
   const ref = useRef<HTMLElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const knotRef = useRef<HTMLSpanElement>(null);
@@ -159,11 +160,11 @@ export function Families() {
   const knotScale = useTransform(tie, [0, 0.7, 1], [0, 1.3, 1]);
   const knotRotate = useTransform(tie, [0, 1], [-140, 0]);
 
-  // desktop: both families named at once; phone: one after the other
-  const deskBride = useTransform(p, [0.28, 0.36], [0, 1]);
-  const deskGroom = useTransform(p, [0.34, 0.42], [0, 1]);
-  const soloBride = useTransform(p, [0.3, 0.36, 0.62, 0.66], [0, 1, 1, 0]);
-  const soloGroom = useTransform(p, [0.66, 0.72], [0, 1]);
+  // desktop: both families named at once; phone: groom's side first, then bride's side
+  const deskGroom = useTransform(p, [0.28, 0.36], [0, 1]);
+  const deskBride = useTransform(p, [0.34, 0.42], [0, 1]);
+  const soloGroom = useTransform(p, [0.3, 0.36, 0.62, 0.66], [0, 1, 1, 0]);
+  const soloBride = useTransform(p, [0.66, 0.72], [0, 1]);
 
   useEffect(() => {
     const measure = () => {
@@ -210,7 +211,7 @@ export function Families() {
     const sec = ref.current;
     if (!sec) return;
     const travel = sec.offsetHeight - window.innerHeight;
-    const to = sec.offsetTop + travel * (side === 'bride' ? 0.46 : 0.8);
+    const to = sec.offsetTop + travel * (side === 'groom' ? 0.46 : 0.8);
     glide(lenis, to, 1.4);
   };
 
@@ -245,20 +246,20 @@ export function Families() {
         </div>
 
         <div className="fm-court">
-          <Names side="bride" opacity={desktop ? deskBride : soloBride} />
-          <Family side="bride" p={p} onTap={onTap} />
+          <Names side="groom" opacity={desktop ? deskGroom : soloGroom} />
+          <Family side="groom" p={p} caption={t.captions.groom} onTap={onTap} />
           <motion.button
             ref={ghatRef}
             type="button"
             className="fm-ghat"
             style={{ scale: ghatScale, y: ghatY }}
             onClick={blessGhat}
-            aria-label="মঙ্গলঘট"
+            aria-label={t.ghatLabel}
           >
             <Img srcs={['mangal-ghat']} alt="" className="fm-ghat-img" />
           </motion.button>
-          <Family side="groom" p={p} onTap={onTap} />
-          <Names side="groom" opacity={desktop ? deskGroom : soloGroom} />
+          <Family side="bride" p={p} caption={t.captions.bride} onTap={onTap} />
+          <Names side="bride" opacity={desktop ? deskBride : soloBride} />
         </div>
 
         {line && (

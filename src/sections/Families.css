@@ -127,7 +127,7 @@
   display: grid;
   grid-template-columns: auto auto auto;
   grid-template-areas:
-    'fb gh fg'
+    'fg gh fb'
     'nm nm nm';
   justify-content: center;
   align-items: end;
@@ -223,11 +223,11 @@
   height: 2px;
 }
 
-.fm-fam-bride .fm-hand {
+.fm-fam-groom .fm-hand {
   right: 8%;
 }
 
-.fm-fam-groom .fm-hand {
+.fm-fam-bride .fm-hand {
   left: 8%;
 }
 
@@ -418,7 +418,7 @@
   .fm-court {
     padding-inline: 11vw;
     grid-template-columns: 1fr auto auto auto 1fr;
-    grid-template-areas: 'nb fb gh fg ng';
+    grid-template-areas: 'ng fg gh fb nb';
     column-gap: 1.6vw;
   }
   .fm-names {
@@ -427,13 +427,13 @@
     align-self: start;
     margin-top: calc(var(--figh) * 0.04);
   }
-  .fm-names-bride {
-    grid-area: nb;
+  .fm-names-groom {
+    grid-area: ng;
     justify-self: end;
     text-align: right;
   }
-  .fm-names-groom {
-    grid-area: ng;
+  .fm-names-bride {
+    grid-area: nb;
     justify-self: start;
     text-align: left;
   }
@@ -447,10 +447,10 @@
   .fm-row:first-child {
     margin-top: 0;
   }
-  .fm-names-bride .fm-row {
+  .fm-names-groom .fm-row {
     align-items: flex-end;
   }
-  .fm-names-groom .fm-row {
+  .fm-names-bride .fm-row {
     align-items: flex-start;
   }
   .fm-row dt::after {

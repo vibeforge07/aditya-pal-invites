@@ -1,263 +1,412 @@
-// All names, dates, and locations are placeholders marked with // PLACEHOLDER.
-// Real couple details will replace them here only.
+export interface FamilyRow {
+  label: string;
+  honor?: string;
+  value: string;
+}
+
+export interface LocalizedInvite {
+  couple: {
+    groom: string;
+    groomShort: string;
+    bride: string;
+    brideShort: string;
+  };
+  opening: {
+    blessing: string;
+    titleTop: string;
+    titleBottom: string;
+    names: string;
+    date: string;
+    hint: string;
+    tapHint: string;
+    guestLine: string;
+  };
+  groom: {
+    kicker: string;
+    title: string;
+    line: string;
+    cue: string;
+    hatLabel: string;
+  };
+  bride: {
+    kicker: string;
+    title: string;
+    line: string;
+    lineDoor: string;
+    knockPrompt: string;
+    knockerLabel: string;
+    mukutLabel: string;
+  };
+  story: {
+    title: string;
+    line: string;
+    beats: {
+      label: string;
+      text: string;
+    }[];
+  };
+  families: {
+    title: string;
+    line: string;
+    captions: {
+      groom: string;
+      bride: string;
+    };
+    ghatLabel: string;
+    groom: FamilyRow[];
+    bride: FamilyRow[];
+  };
+  events: {
+    title: string;
+    hint: string;
+    mapLabel: string;
+    items: {
+      id: string;
+      image: string;
+      name: string;
+      day: string;
+      time: string;
+      venue: string;
+    }[];
+  };
+  letter: {
+    blessing: string;
+    heading: string;
+    salutation: string;
+    guestSalutation: string;
+    paragraphs: string[];
+    closing: string;
+    signers: string[];
+  };
+  schedule: {
+    title: string;
+    events: {
+      title: string;
+      date: string;
+      time: string;
+      venueLabel: string;
+      venue: string;
+    }[];
+    mapButton: string;
+    countdownLabels: {
+      days: string;
+      hours: string;
+      minutes: string;
+      seconds: string;
+    };
+    countdownToday: string;
+    countdownDone: string;
+    calendarButton: string;
+  };
+  footer: {
+    line: string;
+    shower: string;
+    share: string;
+    shareText: string;
+    copied: string;
+    names: string;
+  };
+  music: {
+    play: string;
+    pause: string;
+  };
+}
 
 export const invite = {
-  couple: {
-    // PLACEHOLDER
-    bride: "তিতলি",
-    // PLACEHOLDER
-    groom: "সৌম্যদীপ",
-    // PLACEHOLDER
-    groomShort: "সৌম্য",
-  },
-  opening: {
-    blessing: "॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥",
-    titleTop: "শুভ",
-    titleBottom: "বিবাহ",
-    // PLACEHOLDER
-    names: "তিতলি ও সৌম্যদীপ",
-    // PLACEHOLDER
-    dateBn: "২৬শে অগ্রহায়ণ ১৪৩৩",
-    hint: "নিচে নামুন",
-    tapHint: "ছুঁয়ে দেখুন",
-    // shown when the link has ?to=<name>
-    guestLine: "{name}, আপনার নিমন্ত্রণ রইল",
-  },
-  bride: {
-    kicker: "কনে",
-    // PLACEHOLDER
-    title: "আমাদের তিতলির বিয়ে",
-    line: "লজ্জা পাচ্ছে, তাই জানলার আড়ালে।",
-    // with the new painting (kone-hero)
-    lineDoor: "লজ্জা পাচ্ছে, তবু হাসিটা লুকোতে পারছে না।",
-  },
-  groom: {
-    kicker: "বর",
-    // PLACEHOLDER
-    title: "আমাদের সৌম্যর বিয়ে",
-    line: "টোপরটা এখনও সোজা করে পরতে শেখেনি।",
-  },
-  story: {
-    title: "গাঁটছড়া",
-    line: "দুজনের গল্প, তিন লাইনে",
-    beats: [
-      {
-        label: "প্রথম দেখা",
-        // PLACEHOLDER
-        text: "কলেজ স্ট্রিটের এক বইয়ের দোকানে, একই বই দুজনে একসঙ্গে টেনে ধরেছিল।",
-      },
-      {
-        label: "তারপর",
-        // PLACEHOLDER
-        text: "অনেক কাপ চা, অনেক তর্ক, অনেক বৃষ্টির বিকেল।",
-      },
-      {
-        label: "এবার",
-        // PLACEHOLDER
-        text: "সাত পাক, আর বাকি রাস্তাটা একসঙ্গে।",
-      },
-    ],
-  },
-  families: {
-    title: "দুই বাড়ি",
-    line: "যাঁদের আশীর্বাদে এই দিন",
-    tabs: {
-      bride: "কনের বাড়ি",
-      groom: "বরের বাড়ি",
-    },
-    bride: [
-      // PLACEHOLDER
-      { label: "কনে", value: "কল্যাণীয়া তিতলি" },
-      // PLACEHOLDER
-      { label: "পিতা", value: "শ্রী অমলেন্দু বন্দ্যোপাধ্যায়" },
-      // PLACEHOLDER
-      { label: "মাতা", value: "শ্রীমতী শর্মিষ্ঠা বন্দ্যোপাধ্যায়" },
-      // PLACEHOLDER
-      { label: "নিবাস", value: "বেহালা, কলকাতা" },
-    ],
-    groom: [
-      // PLACEHOLDER
-      { label: "বর", value: "কল্যাণীয় সৌম্যদীপ" },
-      // PLACEHOLDER
-      { label: "পিতা", value: "শ্রী দেবাশিস মুখোপাধ্যায়" },
-      // PLACEHOLDER
-      { label: "মাতা", value: "শ্রীমতী মৌসুমী মুখোপাধ্যায়" },
-      // PLACEHOLDER
-      { label: "নিবাস", value: "চন্দননগর, হুগলি" },
-    ],
-  },
-  events: {
-    title: "অনুষ্ঠান",
-    hint: "পট খুলছে, নিচে নামুন",
-    line: "পাঁচটা দিন, দুজনে একসঙ্গে",
-    items: [
-      {
-        id: "aiburobhat",
-        image: "event-aiburobhat",
-        name: "আইবুড়ো ভাত",
-        // PLACEHOLDER
-        day: "শুক্রবার, ২৪শে অগ্রহায়ণ",
-        // PLACEHOLDER
-        time: "দুপুর ১টা",
-      },
-      {
-        id: "mehendi",
-        image: "event-mehendi",
-        name: "মেহেন্দি",
-        // PLACEHOLDER
-        day: "শনিবার, ২৫শে অগ্রহায়ণ",
-        // PLACEHOLDER
-        time: "সন্ধে ৬টা",
-      },
-      {
-        id: "gayeholud",
-        image: "event-gayeholud",
-        name: "গায়ে হলুদ",
-        // PLACEHOLDER
-        day: "রবিবার, ২৬শে অগ্রহায়ণ",
-        // PLACEHOLDER
-        time: "সকাল ৯টা",
-      },
-      {
-        id: "biye",
-        image: "event-biye",
-        name: "বিয়ে",
-        // PLACEHOLDER
-        day: "রবিবার, ২৬শে অগ্রহায়ণ",
-        // PLACEHOLDER
-        time: "লগ্ন রাত ৮টা ১২ মিনিট",
-      },
-      {
-        id: "bouvat",
-        image: "event-bouvat",
-        name: "বউভাত",
-        // PLACEHOLDER
-        day: "মঙ্গলবার, ২৮শে অগ্রহায়ণ",
-        // PLACEHOLDER
-        time: "রাত ৮টা থেকে",
-      },
-    ],
-  },
-  letter: {
-    blessing: "॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥",
-    heading: "সবিনয় নিবেদন",
-    salutation: "মহাশয় / মহাশয়া,",
-    paragraphs: [
-      // PLACEHOLDER
-      "প্রজাপতির আশীর্বাদে আগামী ২৬শে অগ্রহায়ণ ১৪৩৩, রবিবার (ইং ১৩ ডিসেম্বর ২০২৬) আমাদের একমাত্র কন্যা কল্যাণীয়া তিতলির সঙ্গে চন্দননগর নিবাসী শ্রী দেবাশিস মুখোপাধ্যায় ও শ্রীমতী মৌসুমী মুখোপাধ্যায়ের পুত্র কল্যাণীয় সৌম্যদীপের শুভ বিবাহ স্থির হয়েছে।",
-      "এই শুভদিনে আপনি সপরিবারে এসে নবদম্পতিকে আশীর্বাদ করলে আমরা খুশি হব।",
-      "পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।",
-    ],
-    closing: "বিনীত",
-    // PLACEHOLDER
-    signers: [
-      "শ্রী অমলেন্দু বন্দ্যোপাধ্যায়",
-      "শ্রীমতী শর্মিষ্ঠা বন্দ্যোপাধ্যায়",
-    ],
-  },
-  schedule: {
-    // PLACEHOLDER
-    countdownTarget: "2026-12-13T20:12:00+05:30",
+  receptionMapUrl: 'https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
+  countdownTarget: '2027-01-28T19:00:00+05:30',
+  meta: {
     bn: {
-      title: "দিনক্ষণ",
-      events: [
-        {
-          // PLACEHOLDER
-          title: "শুভ বিবাহ",
-          // PLACEHOLDER
-          date: "রবিবার, ২৬শে অগ্রহায়ণ ১৪৩৩",
-          // PLACEHOLDER
-          time: "লগ্ন রাত ৮টা ১২ মিনিট",
-          venueLabel: "স্থান",
-          // PLACEHOLDER
-          venue: "রজনীগন্ধা ভবন, বেহালা, কলকাতা",
-        },
-        {
-          // PLACEHOLDER
-          title: "প্রীতিভোজ (বউভাত)",
-          // PLACEHOLDER
-          date: "মঙ্গলবার, ২৮শে অগ্রহায়ণ ১৪৩৩",
-          // PLACEHOLDER
-          time: "রাত ৮টা থেকে",
-          venueLabel: "স্থান",
-          // PLACEHOLDER
-          venue: "মুখোপাধ্যায় বাড়ি, চন্দননগর, হুগলি",
-        },
-      ],
-      countdownLabels: {
-        days: "দিন",
-        hours: "ঘণ্টা",
-        minutes: "মিনিট",
-        seconds: "সেকেন্ড",
-      },
-      countdownToday: "আজ বিয়ে!",
-      countdownDone: "শুভ বিবাহ সম্পন্ন",
-      calendarButton: "ক্যালেন্ডারে রাখুন",
+      title: 'শুভ বউভাত | আদিত্য ও বিমূর্ত্তা',
+      description: 'শুভ বউভাত ও প্রীতিভোজ — আদিত্য পাল ও বিমূর্ত্তা মজুমদার। বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)।',
     },
     en: {
-      title: "Programme",
-      events: [
+      title: 'Wedding Reception | Aditya & Bimurta',
+      description: 'Wedding Reception of Aditya Pal & Bimurta Majumder — Thursday, 28 January 2027 at Alo Tourism, KMDA Park, Chandannagar.',
+    },
+  },
+  ics: [
+    {
+      uid: 'reception-20270128-aditya-bimurta@gaatchhora',
+      summary: 'Wedding Reception — Aditya & Bimurta (আদিত্য ও বিমূর্ত্তার বউভাত)',
+      description:
+        'Wedding Reception of Aditya Pal & Bimurta Majumder. Directions: https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
+      location: 'Alo Tourism - KMDA Park, Chandannagar',
+      url: 'https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
+      start: '2027-01-28T13:30:00Z',
+      end: '2027-01-28T17:30:00Z',
+    },
+  ],
+  bn: {
+    couple: {
+      groom: 'আদিত্য পাল',
+      groomShort: 'আদিত্য',
+      bride: 'বিমূর্ত্তা মজুমদার',
+      brideShort: 'বিমূর্ত্তা',
+    },
+    opening: {
+      blessing: '॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥',
+      titleTop: 'শুভ',
+      titleBottom: 'বউভাত',
+      names: 'আদিত্য ও বিমূর্ত্তা',
+      date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
+      hint: 'নিচে নামুন',
+      tapHint: 'ছুঁয়ে দেখুন',
+      guestLine: '{name}, আপনার সাদর নিমন্ত্রণ রইল',
+    },
+    groom: {
+      kicker: 'বর',
+      title: 'আমাদের আদিত্যর বউভাত',
+      line: 'টোপরটা এখনও সোজা করে পরতে শেখেনি।',
+      cue: 'পর্দা সরান',
+      hatLabel: 'টোপর সোজা করুন',
+    },
+    bride: {
+      kicker: 'কনে',
+      title: 'আমাদের নববধূ বিমূর্ত্তা',
+      line: 'লজ্জা পাচ্ছে, তাই জানলার আড়ালে।',
+      lineDoor: 'লজ্জা পাচ্ছে, তবু হাসিটা লুকোতে পারছে না।',
+      knockPrompt: 'কড়া নাড়ুন',
+      knockerLabel: 'দরজায় কড়া নাড়ুন',
+      mukutLabel: 'মুকুট',
+    },
+    story: {
+      title: 'গাঁটছড়া',
+      line: 'দুটি মন, একটি নতুন পথচলা',
+      beats: [
         {
-          // PLACEHOLDER
-          title: "Wedding",
-          // PLACEHOLDER
-          date: "Sunday, 13 December 2026",
-          // PLACEHOLDER
-          time: "Muhurat 8:12 pm",
-          venueLabel: "Venue",
-          // PLACEHOLDER
-          venue: "Rajanigandha Bhawan, Behala, Kolkata",
+          label: 'শুভ সূচনা',
+          text: 'দুটি পরিবারের আশীর্বাদ ও ভালোবাসায় দুটি পথের প্রথম মিলন।',
         },
         {
-          // PLACEHOLDER
-          title: "Reception",
-          // PLACEHOLDER
-          date: "Tuesday, 15 December 2026",
-          // PLACEHOLDER
-          time: "8 pm onwards",
-          venueLabel: "Venue",
-          // PLACEHOLDER
-          venue: "Mukherjee Bari, Chandannagar, Hooghly",
+          label: 'একসাথে',
+          text: 'হাসি, গল্প আর একসাথে কাটানো হাজারো সুন্দর মুহূর্তের শুরু।',
+        },
+        {
+          label: 'চিরবন্ধন',
+          text: 'গাঁটছড়ার এই বাঁধনে বাকি জীবনটা হাতে হাত রেখে এগিয়ে চলা।',
         },
       ],
-      countdownLabels: {
-        days: "Days",
-        hours: "Hours",
-        minutes: "Minutes",
-        seconds: "Seconds",
-      },
-      countdownToday: "Today is the Wedding!",
-      countdownDone: "Wedding celebrations completed",
-      calendarButton: "Add to calendar",
     },
-    ics: [
-      {
-        uid: "wedding-20261213@gaatchhora",
-        summary: "শুভ বিবাহ — তিতলি ও সৌম্যদীপ",
-        description: "তিতলি ও সৌম্যদীপের শুভ বিবাহ",
-        location: "রজনীগন্ধা ভবন, বেহালা, কলকাতা",
-        start: "2026-12-13T14:42:00Z",
-        end: "2026-12-13T18:30:00Z",
+    families: {
+      title: 'দুই বাড়ি',
+      line: 'যাঁদের আশীর্বাদে এই আনন্দ-সন্ধ্যা',
+      captions: {
+        groom: 'বরপক্ষ',
+        bride: 'কনেপক্ষ',
       },
-      {
-        uid: "reception-20261215@gaatchhora",
-        summary: "প্রীতিভোজ (বউভাত) — তিতলি ও সৌম্যদীপ",
-        description: "তিতলি ও সৌম্যদীপের প্রীতিভোজ",
-        location: "মুখোপাধ্যায় বাড়ি, চন্দননগর, হুগলি",
-        start: "2026-12-15T14:30:00Z",
-        end: "2026-12-15T18:00:00Z",
+      ghatLabel: 'মঙ্গলঘট',
+      groom: [
+        { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'আদিত্য পাল' },
+        { label: 'পিতা', value: 'শ্রী তপন কুমার পাল' },
+        { label: 'মাতা', value: 'শ্রীমতী অনিতা পাল' },
+        { label: 'নিবাস', value: 'সৌলী বটতলা, চন্দননগর, হুগলি - ৭১২১৩৬' },
+      ],
+      bride: [
+        { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'বিমূর্ত্তা মজুমদার' },
+        { label: 'পিতা', value: 'শ্রী বিশ্বজিৎ মজুমদার' },
+        { label: 'মাতা', value: 'শ্রীমতী মিতা মজুমদার' },
+        { label: 'নিবাস', value: 'মোরান রোড বাই লেন, চন্দননগর, হুগলি - ৭১২১৩৭' },
+      ],
+    },
+    events: {
+      title: 'অনুষ্ঠান',
+      hint: 'পট খুলছে, নিচে নামুন',
+      mapLabel: 'গুগল ম্যাপে দেখুন',
+      items: [
+        {
+          id: 'bouvat',
+          image: 'event-bouvat',
+          name: 'বউভাত (প্রীতিভোজ)',
+          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)',
+          time: 'সন্ধে ৭টা থেকে',
+          venue: '“আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর',
+        },
+      ],
+    },
+    letter: {
+      blessing: '॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥',
+      heading: 'সবিনয় নিবেদন',
+      salutation: 'মহাশয় / মহাশয়া,',
+      guestSalutation: 'প্রিয় {name},',
+      paragraphs: [
+        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় আদিত্য পালের শুভ পরিণয় সম্পন্ন হতে চলেছে মোরান রোড বাই লেন, চন্দননগর নিবাসী শ্রী বিশ্বজিৎ মজুমদার ও শ্রীমতী মিতা মজুমদারের কন্যা কল্যাণীয়া বিমূর্ত্তা মজুমদারের সঙ্গে।',
+        'এই শুভ লগ্নে আগামী ১৩ই মাঘ ১৪৩৩, বৃহস্পতিবার (ইং ২৮শে জানুয়ারি ২০২৭), সন্ধে ৭টা থেকে “আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
+        'উক্ত প্রীতিভোজে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
+        'পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
+      ],
+      closing: 'বিনীত',
+      signers: ['শ্রী তপন কুমার পাল', 'শ্রীমতী অনিতা পাল ও পাল পরিবার'],
+    },
+    schedule: {
+      title: 'দিনক্ষণ',
+      events: [
+        {
+          title: 'প্রীতিভোজ (বউভাত)',
+          date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)',
+          time: 'সন্ধে ৭টা থেকে',
+          venueLabel: 'স্থান',
+          venue: '“আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর',
+        },
+      ],
+      mapButton: 'ম্যাপে অবস্থান দেখুন',
+      countdownLabels: {
+        days: 'দিন',
+        hours: 'ঘণ্টা',
+        minutes: 'মিনিট',
+        seconds: 'সেকেন্ড',
       },
-    ],
-  },
-  footer: {
-    line: "আসবেন কিন্তু।",
-    shower: "ফুল ছড়ান",
-    share: "নিমন্ত্রণ পাঠান",
-    // PLACEHOLDER
-    shareText: "তিতলি আর সৌম্যদীপের বিয়ের নিমন্ত্রণ",
-    copied: "লিংক কপি হয়েছে",
-    // PLACEHOLDER
-    names: "তিতলি ও সৌম্যদীপ",
-  },
+      countdownToday: 'আজ শুভ বউভাত!',
+      countdownDone: 'শুভ বউভাত সম্পন্ন',
+      calendarButton: 'ক্যালেন্ডারে রাখুন',
+    },
+    footer: {
+      line: 'আসবেন কিন্তু।',
+      shower: 'ফুল ছড়ান',
+      share: 'নিমন্ত্রণ পাঠান',
+      shareText: 'আদিত্য ও বিমূর্ত্তার বউভাতের সাদর নিমন্ত্রণ',
+      copied: 'লিংক কপি হয়েছে',
+      names: 'আদিত্য ও বিমূর্ত্তা',
+    },
+    music: {
+      play: 'সঙ্গীত বাজান',
+      pause: 'সঙ্গীত থামান',
+    },
+  } satisfies LocalizedInvite,
+  en: {
+    couple: {
+      groom: 'Aditya Pal',
+      groomShort: 'Aditya',
+      bride: 'Bimurta Majumder',
+      brideShort: 'Bimurta',
+    },
+    opening: {
+      blessing: '|| Sri Sri Prajapataye Namah ||',
+      titleTop: 'Wedding',
+      titleBottom: 'Reception',
+      names: 'Aditya & Bimurta',
+      date: 'Thursday, 28 January 2027',
+      hint: 'Scroll down',
+      tapHint: 'Tap to open',
+      guestLine: 'Dear {name}, you are warmly invited',
+    },
+    groom: {
+      kicker: 'Groom',
+      title: "Our Groom Aditya's Reception",
+      line: "Still hasn't quite mastered wearing the topor straight.",
+      cue: 'Part the curtain',
+      hatLabel: 'Straighten the topor',
+    },
+    bride: {
+      kicker: 'Bride',
+      title: 'Our Bride Bimurta',
+      line: 'Shy behind the window, glowing with grace.',
+      lineDoor: 'Shy behind the door, yet unable to hide her smile.',
+      knockPrompt: 'Knock on the door',
+      knockerLabel: 'Knock on the door',
+      mukutLabel: 'Mukut',
+    },
+    story: {
+      title: 'Gaatchhora',
+      line: 'Two hearts, one timeless journey',
+      beats: [
+        {
+          label: 'The Beginning',
+          text: 'Two families coming together with blessings, warmth, and shared joy.',
+        },
+        {
+          label: 'Together',
+          text: 'The start of endless conversations, laughter, and cherished memories.',
+        },
+        {
+          label: 'Forever',
+          text: 'Tied in the sacred gaatchhora knot, stepping forward hand in hand.',
+        },
+      ],
+    },
+    families: {
+      title: 'Two Families',
+      line: 'With whose blessings this celebration shines',
+      captions: {
+        groom: "Groom's Family",
+        bride: "Bride's Family",
+      },
+      ghatLabel: 'Mangal Ghat',
+      groom: [
+        { label: 'Groom', value: 'Aditya Pal' },
+        { label: 'Father', value: 'Sri Tapan Kumar Pal' },
+        { label: 'Mother', value: 'Smt. Anita Pal' },
+        { label: 'Residence', value: 'Sauli Battala, Chandannagar, Hooghly 712136' },
+      ],
+      bride: [
+        { label: 'Bride', value: 'Bimurta Majumder' },
+        { label: 'Father', value: 'Sri Biswajit Majumder' },
+        { label: 'Mother', value: 'Smt. Mita Majumder' },
+        { label: 'Residence', value: 'Moran Road Bye Lane, Chandannagar, Hooghly 712137' },
+      ],
+    },
+    events: {
+      title: 'Celebration',
+      hint: 'Unrolling the scroll',
+      mapLabel: 'View on Google Maps',
+      items: [
+        {
+          id: 'bouvat',
+          image: 'event-bouvat',
+          name: 'Wedding Reception',
+          day: 'Thursday, 28 January 2027 (13th Magh 1433)',
+          time: '7:00 PM onwards',
+          venue: '“Alo Tourism” - KMDA Park, Chandannagar',
+        },
+      ],
+    },
+    letter: {
+      blessing: '|| Sri Sri Prajapataye Namah ||',
+      heading: 'Cordial Invitation',
+      salutation: 'Dear Guest,',
+      guestSalutation: 'Dear {name},',
+      paragraphs: [
+        'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Aditya Pal and Bimurta Majumder, daughter of Sri Biswajit Majumder and Smt. Mita Majumder of Moran Road Bye Lane, Chandannagar.',
+        'Please join us on Thursday, 28th January 2027 (13th Magh 1433), from 7:00 PM onwards at “Alo Tourism” - KMDA Park, Chandannagar, to bless the newlyweds and share an evening of warmth and celebration.',
+        'Your gracious presence with family will make this occasion truly memorable for us.',
+        'Kindly treat this invitation as our personal call.',
+      ],
+      closing: 'Warm regards,',
+      signers: ['Sri Tapan Kumar Pal', 'Smt. Anita Pal & Pal Family'],
+    },
+    schedule: {
+      title: 'Programme',
+      events: [
+        {
+          title: 'Wedding Reception',
+          date: 'Thursday, 28 January 2027 (13th Magh 1433)',
+          time: '7:00 PM onwards',
+          venueLabel: 'Venue',
+          venue: '“Alo Tourism” - KMDA Park, Chandannagar',
+        },
+      ],
+      mapButton: 'Open in Google Maps',
+      countdownLabels: {
+        days: 'Days',
+        hours: 'Hours',
+        minutes: 'Minutes',
+        seconds: 'Seconds',
+      },
+      countdownToday: 'Today is the Reception!',
+      countdownDone: 'Reception celebrations completed',
+      calendarButton: 'Add to calendar',
+    },
+    footer: {
+      line: 'See You There',
+      shower: 'Shower Petals',
+      share: 'Share Invite',
+      shareText: 'Wedding Reception Invitation — Aditya & Bimurta',
+      copied: 'Link copied to clipboard',
+      names: 'Aditya & Bimurta',
+    },
+    music: {
+      play: 'Play music',
+      pause: 'Pause music',
+    },
+  } satisfies LocalizedInvite,
 } as const;
-

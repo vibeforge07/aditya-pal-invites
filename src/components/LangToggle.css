@@ -1,0 +1,71 @@
+/* Floating language switcher next to the music controller */
+.lang-pill {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 70px;
+  z-index: 45;
+  height: 44px;
+  padding: 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 248, 231, 0.88);
+  border: 1.5px solid rgba(184, 138, 44, 0.45);
+  box-shadow:
+    0 4px 16px rgba(110, 15, 20, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 0 10px rgba(233, 168, 0, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lang-opt {
+  height: 100%;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-bangla);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lang-opt:hover {
+  color: var(--maroon);
+}
+
+.lang-opt.is-on {
+  background: var(--sindoor);
+  color: var(--ivory);
+}
+
+.lang-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(184, 138, 44, 0.35);
+}
+
+@media (min-width: 1024px) {
+  .lang-pill {
+    top: 24px;
+    right: 84px;
+    height: 46px;
+  }
+  .lang-opt {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .lang-pill {
+    background: rgba(255, 248, 231, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

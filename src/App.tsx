@@ -2,8 +2,8 @@ import { useEffect, type ReactNode } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ReactLenis } from 'lenis/react';
 import { Opening } from './sections/Opening';
-import { Bride } from './sections/Bride';
 import { Groom } from './sections/Groom';
+import { Bride } from './sections/Bride';
 import { Story } from './sections/Story';
 import { Families } from './sections/Families';
 import { Events } from './sections/Events';
@@ -15,7 +15,9 @@ import { Petals } from './components/Petals';
 import { Prajapati } from './components/Prajapati';
 import { PaintDefs } from './components/Scene';
 import { MusicPlayer } from './components/MusicPlayer';
+import { LangToggle } from './components/LangToggle';
 import { useIsDesktop } from './components/Img';
+import { LangProvider } from './lib/lang';
 import { warmUp } from './lib/phoneArt';
 import { settleSections } from './lib/settle';
 
@@ -34,27 +36,30 @@ export function App() {
   useEffect(warmUp, []);
   useEffect(settleSections, []);
   return (
-    <Scroller smooth={desktop}>
-      <MotionConfig reducedMotion="user">
-        <PaintDefs />
-        <MusicPlayer />
-        {desktop && <FootprintsProgress />}
-        <Petals />
-        <Prajapati />
-        <div className="paper-grain" aria-hidden="true" />
-        <main>
-          <Opening />
-          <Bride />
-          <Groom />
-          <Story />
-          <Families />
-          <Events />
-          <Letter />
-          <Schedule />
-        </main>
-        <Footer />
-      </MotionConfig>
-    </Scroller>
+    <LangProvider>
+      <Scroller smooth={desktop}>
+        <MotionConfig reducedMotion="user">
+          <PaintDefs />
+          <LangToggle />
+          <MusicPlayer />
+          {desktop && <FootprintsProgress />}
+          <Petals />
+          <Prajapati />
+          <div className="paper-grain" aria-hidden="true" />
+          <main>
+            <Opening />
+            <Groom />
+            <Bride />
+            <Story />
+            <Families />
+            <Events />
+            <Letter />
+            <Schedule />
+          </main>
+          <Footer />
+        </MotionConfig>
+      </Scroller>
+    </LangProvider>
   );
 }
 

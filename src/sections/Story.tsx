@@ -3,6 +3,7 @@ import { motion, useTransform, type MotionValue } from 'motion/react';
 import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
+import { useLang } from '../lib/lang';
 import './Story.css';
 
 type Pt = { x: number; y: number };
@@ -104,17 +105,17 @@ function Beat({
 }
 
 /** Until `gaatchhora` exists: the two of them in arches that slide together. */
-function Pair({ p }: { p: MotionValue<number> }) {
+function Pair({ p, brideAlt, groomAlt }: { p: MotionValue<number>; brideAlt: string; groomAlt: string }) {
   const close = useWindow(p, 0.2, 0.55);
   const lx = useTransform(close, [0, 1], ['-34%', '0%']);
   const rx = useTransform(close, [0, 1], ['34%', '0%']);
   return (
     <div className="st-pair">
       <motion.div className="st-mini" style={{ x: lx, rotate: -3 }}>
-        <Img srcs={['bride-portrait']} alt={invite.couple.bride} />
+        <Img srcs={['groom-portrait']} alt={groomAlt} />
       </motion.div>
       <motion.div className="st-mini" style={{ x: rx, rotate: 3 }}>
-        <Img srcs={['groom-portrait']} alt={invite.couple.groom} />
+        <Img srcs={['bride-portrait']} alt={brideAlt} />
       </motion.div>
     </div>
   );
@@ -128,7 +129,9 @@ const LAMPS = 9;
  * picture and knots itself at each line of their story.
  */
 export function Story() {
-  const t = invite.story;
+  const { lang } = useLang();
+  const t = invite[lang].story;
+  const coupleNames = invite[lang].couple;
   const ref = useRef<HTMLElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const couple = useRef<HTMLDivElement>(null);
@@ -170,7 +173,7 @@ export function Story() {
     if (world.current) ro.observe(world.current);
     if (beatsRef.current) ro.observe(beatsRef.current);
     return () => ro.disconnect();
-  }, [hasArt]);
+  }, [hasArt, lang]);
 
   return (
     <PinnedScene id="story" className="st" length={3.8} sceneRef={ref}>
@@ -191,7 +194,7 @@ export function Story() {
             alt={t.title}
             className="st-img"
             onPick={() => setHasArt(true)}
-            fallback={<Pair p={p} />}
+            fallback={<Pair p={p} brideAlt={coupleNames.bride} groomAlt={coupleNames.groom} />}
           />
         </motion.div>
 
@@ -205,7 +208,7 @@ export function Story() {
 
         <ol className="st-beats" ref={beatsRef}>
           {t.beats.map((b, i) => (
-            <Beat key={b.label} p={p} i={i} n={n} label={b.label} text={b.text} />
+            <Beat key={i} p={p} i={i} n={n} label={b.label} text={b.text} />
           ))}
         </ol>
       </div>

@@ -161,6 +161,13 @@
   color: var(--sindoor);
 }
 
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .sc-cal {
   display: inline-flex;
   align-items: center;
@@ -170,11 +177,24 @@
   background: var(--sindoor);
   color: var(--ivory);
   font-size: 17px;
+  text-decoration: none;
   transition: background 0.2s;
 }
 
 .sc-cal:hover {
   background: var(--maroon);
+}
+
+.sc-map {
+  background: transparent;
+  color: var(--sindoor);
+  border: 1.5px solid var(--sindoor);
+}
+
+.sc-map:hover {
+  background: rgba(179, 18, 27, 0.08);
+  color: var(--maroon);
+  border-color: var(--maroon);
 }
 
 .sc-cal svg {
@@ -201,6 +221,10 @@
 @media (min-width: 760px) {
   .sc-events {
     grid-template-columns: 1fr 1fr;
+  }
+  .sc-events.is-single {
+    grid-template-columns: 1fr;
+    max-width: 640px;
   }
 }
 

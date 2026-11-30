@@ -8,6 +8,7 @@ import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '..
 import { TuniLights } from '../components/TuniLights';
 import { visit } from '../components/Prajapati';
 import { splitTitle, useNameSpot } from '../components/nameSpot';
+import { useLang } from '../lib/lang';
 import './Groom.css';
 
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
@@ -53,7 +54,8 @@ function Strand({ i, n, p, swing }: { i: number; n: number; p: MotionValue<numbe
  * of a computer screen.
  */
 export function Groom() {
-  const t = invite.groom;
+  const { lang } = useLang();
+  const t = invite[lang].groom;
   const ref = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const hatRef = useRef<HTMLSpanElement>(null);
@@ -64,8 +66,8 @@ export function Groom() {
   const hat = useAnimationControls();
   const fixing = useRef(false);
   const [pick, setPick] = useState('groom-bg');
-  const words = splitTitle(t.title, invite.couple.groomShort);
-  const spot = useNameSpot(hatRef, textRef);
+  const words = splitTitle(t.title, invite[lang].couple.groomShort);
+  const spot = useNameSpot(hatRef, textRef, lang);
   // the old painting is an arch on cream; the cute one fills its frame
   const arch = pick === 'groom-bg';
   const n = desktop ? 12 : 9;
@@ -130,7 +132,7 @@ export function Groom() {
         </div>
 
         <motion.button type="button" className="gr-cue" style={{ opacity: cueOpacity }} onClick={part}>
-          পর্দা সরান
+          {t.cue}
         </motion.button>
       </div>
 
@@ -156,7 +158,7 @@ export function Groom() {
           <motion.button
             type="button"
             className="gr-topor"
-            aria-label="টোপর সোজা করুন"
+            aria-label={t.hatLabel}
             style={{
               left: spot.x,
               top: spot.y,

@@ -4,9 +4,10 @@ import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
 import { toBnDigits } from '../lib/bn';
+import { useLang } from '../lib/lang';
 import './Events.css';
 
-const ROLL: [number, number] = [0.08, 0.2];
+const ROLL: [number, number] = [0.08, 0.25];
 const SLIDE: [number, number] = [0.22, 0.91];
 
 /**
@@ -23,10 +24,11 @@ function rest(s: number, n: number): number {
 
 /**
  * অনুষ্ঠান as a painted pata scroll: the two rollers start together, roll
- * apart, and the five ceremonies slide past as you scroll.
+ * apart, and reveal the Reception invitation panel.
  */
 export function Events() {
-  const t = invite.events;
+  const { lang } = useLang();
+  const t = invite[lang].events;
   const n = t.items.length;
   const ref = useRef<HTMLElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
@@ -40,8 +42,7 @@ export function Events() {
       const tr = trackRef.current;
       const first = tr?.firstElementChild as HTMLElement | null;
       if (!tr || !first) return;
-      // centre of the first ceremony to centre of the last (scrollWidth drops the end padding)
-      dist.set(first.offsetWidth * (n - 1));
+      dist.set(first.offsetWidth * Math.max(0, n - 1));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -57,17 +58,20 @@ export function Events() {
   const rodInset = useTransform(roll, (r) => `calc((50cqw - var(--rod)) * ${(1 - r).toFixed(4)})`);
   const rodInsetR = useTransform(roll, (r) => `calc((50cqw - var(--rod)) * ${(r - 1).toFixed(4)})`);
   const clip = useTransform(roll, (r) => `inset(0 ${50 * (1 - r)}% 0 ${50 * (1 - r)}%)`);
-  const trackX = useTransform([slide, dist], ([s, d]: number[]) => (-rest(s, n) / (n - 1)) * d);
+  const trackX = useTransform([slide, dist], ([s, d]: number[]) => (n < 2 ? 0 : (-rest(s, n) / (n - 1)) * d));
   const countIn = useTransform(p, [0.18, 0.24], [0, 1]);
   const hint = useTransform(p, [0, 0.12, 0.2], [0, 1, 0]);
 
   useMotionValueEvent(slide, 'change', (v) => {
+    if (n < 2) return;
     const i = Math.round(rest(v, n));
     setActive((a) => (a === i ? a : i));
   });
 
+  const fmtCount = (num: number) => (lang === 'bn' ? toBnDigits(num) : String(num));
+
   return (
-    <PinnedScene id="events" className="ev" length={1.4 + n * 0.75} sceneRef={ref}>
+    <PinnedScene id="events" className="ev" length={n > 1 ? 1.4 + n * 0.75 : 1.75} sceneRef={ref}>
       <div className="alpona-mark ev-mark ev-mark-a" />
       <div className="alpona-mark ev-mark ev-mark-b" />
 
@@ -80,7 +84,7 @@ export function Events() {
         <motion.div className="ev-cloth" style={{ clipPath: clip, WebkitClipPath: clip }}>
           <span className="ev-band ev-band-top" aria-hidden="true" />
           <div className="ev-window" ref={windowRef}>
-            <motion.ol className="ev-track" ref={trackRef} style={{ x: trackX }}>
+            <motion.ol className={`ev-track ${n === 1 ? 'is-single' : ''}`} ref={trackRef} style={{ x: trackX }}>
               {t.items.map((e, i) => (
                 <li key={e.id} className={`ev-panel ev-${e.id} ${i === active ? 'is-on' : ''}`}>
                   <figure className="ev-pic">
@@ -90,6 +94,24 @@ export function Events() {
                     <h3 className="ev-name">{e.name}</h3>
                     <p className="ev-day">{e.day}</p>
                     <p className="ev-time">{e.time}</p>
+                    <p className="ev-venue">{e.venue}</p>
+                    <a
+                      className="ev-map"
+                      href={invite.receptionMapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.8 12 21 12 21Z"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                        />
+                        <circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                      </svg>
+                      {t.mapLabel}
+                    </a>
                   </div>
                 </li>
               ))}
@@ -104,9 +126,11 @@ export function Events() {
       <motion.p className="ev-hint" style={{ opacity: hint }}>
         {t.hint}
       </motion.p>
-      <motion.p className="ev-count" aria-live="polite" style={{ opacity: countIn }}>
-        <span>{toBnDigits(active + 1)}</span> / {toBnDigits(n)}
-      </motion.p>
+      {n > 1 && (
+        <motion.p className="ev-count" aria-live="polite" style={{ opacity: countIn }}>
+          <span>{fmtCount(active + 1)}</span> / {fmtCount(n)}
+        </motion.p>
+      )}
     </PinnedScene>
   );
 }

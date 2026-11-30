@@ -9,6 +9,7 @@ import { TuniLights } from '../components/TuniLights';
 import { visit } from '../components/Prajapati';
 import { shower } from '../components/Petals';
 import { splitTitle, useNameSpot } from '../components/nameSpot';
+import { useLang } from '../lib/lang';
 import './Bride.css';
 
 /** Old teal Kolkata door leaf, drawn until `door-left` / `door-right` art exists. */
@@ -22,13 +23,13 @@ function DoorLeaf({ side }: { side: 'l' | 'r' }) {
   );
 }
 
-function Knocker({ onKnock }: { onKnock: () => void }) {
+function Knocker({ onKnock, label }: { onKnock: () => void; label: string }) {
   const [hits, setHits] = useState(0);
   return (
     <motion.button
       type="button"
       className="br-knocker"
-      aria-label="দরজায় কড়া নাড়ুন"
+      aria-label={label}
       onClick={() => {
         setHits((h) => h + 1);
         onKnock();
@@ -64,7 +65,8 @@ const FACE: Record<string, [number, number]> = {
  * The title is painted on the wall, and a shola mukut drops onto her name.
  */
 export function Bride() {
-  const t = invite.bride;
+  const { lang } = useLang();
+  const t = invite[lang].bride;
   const ref = useRef<HTMLElement>(null);
   const art = useRef<HTMLButtonElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -74,8 +76,8 @@ export function Bride() {
   const p = useSceneProgress(ref);
   const crown = useAnimationControls();
   const [pick, setPick] = useState('bride-bg');
-  const words = splitTitle(t.title, invite.couple.bride);
-  const spot = useNameSpot(hatRef, textRef);
+  const words = splitTitle(t.title, invite[lang].couple.brideShort);
+  const spot = useNameSpot(hatRef, textRef, lang);
   const face = FACE[pick] ?? [0.5, 0.45];
   // the cute painting has her behind a door, the old one behind a window
   const line = pick.startsWith('kone-hero') ? t.lineDoor : t.line;
@@ -156,7 +158,7 @@ export function Bride() {
             ref={mukutRef}
             type="button"
             className="br-mukut"
-            aria-label="মুকুট"
+            aria-label={t.mukutLabel}
             style={{
               left: spot.x,
               top: spot.y,
@@ -186,8 +188,8 @@ export function Bride() {
       </div>
 
       <motion.div className="br-knock" style={{ opacity: cueOpacity }}>
-        <Knocker onKnock={knock} />
-        <span>কড়া নাড়ুন</span>
+        <Knocker onKnock={knock} label={t.knockerLabel} />
+        <span>{t.knockPrompt}</span>
       </motion.div>
     </PinnedScene>
   );

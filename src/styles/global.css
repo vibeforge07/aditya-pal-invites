@@ -158,3 +158,37 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* English mode typography: calligraphic script titles + editorial serif body */
+html[lang='en'] {
+  --font-title: var(--font-en-script);
+  --font-bangla: var(--font-en-body);
+  font-family: var(--font-en-body);
+}
+
+html[lang='en'] .op-title {
+  font-size: calc(var(--seal) * 0.132);
+  line-height: 1.06;
+}
+
+html[lang='en'] .op-names p,
+html[lang='en'] .lt-para,
+html[lang='en'] .lt-salute,
+html[lang='en'] .lt-sign strong,
+html[lang='en'] .fm-row dd,
+html[lang='en'] .ev-day,
+html[lang='en'] .ev-time,
+html[lang='en'] .ev-venue,
+html[lang='en'] .sc-date,
+html[lang='en'] .sc-time {
+  font-weight: 500;
+}
+
+html[lang='en'] .sc-digit {
+  font-family: var(--font-en-body);
+  font-weight: 600;
+}
+
+html[lang='en'] .fm-row-main dd {
+  line-height: 1.18;
+}

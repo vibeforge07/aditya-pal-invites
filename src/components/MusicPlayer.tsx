@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { invite } from '../content/invite';
+import { useLang } from '../lib/lang';
 import './MusicPlayer.css';
 
 const AUDIO_SRC = '/audio/bgm.mp3';
 
 export function MusicPlayer() {
+  const { lang } = useLang();
+  const labels = invite[lang].music;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const userPausedRef = useRef(false);
@@ -78,8 +82,8 @@ export function MusicPlayer() {
         type="button"
         className={`bgm-btn ${isPlaying ? 'is-playing' : 'is-paused'}`}
         onClick={toggleMusic}
-        aria-label={isPlaying ? 'সঙ্গীত থামান' : 'সঙ্গীত বাজান'}
-        title={isPlaying ? 'সঙ্গীত থামান (Pause music)' : 'সঙ্গীত বাজান (Play music)'}
+        aria-label={isPlaying ? labels.pause : labels.play}
+        title={isPlaying ? labels.pause : labels.play}
       >
         <span className="bgm-ring" aria-hidden="true" />
         {isPlaying ? (

@@ -1,11 +1,11 @@
 import { invite } from '../content/invite';
 
 export function generateIcsCalendar(): string {
-  const events = invite.schedule.ics;
+  const events = invite.ics;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Gaatchhora//Bengali Wedding Invitation//BN_EN',
+    'PRODID:-//Gaatchhora//Bengali Wedding Reception Invitation//BN_EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
   ];
@@ -23,8 +23,9 @@ export function generateIcsCalendar(): string {
       `SUMMARY:${ev.summary}`,
       `DESCRIPTION:${ev.description}`,
       `LOCATION:${ev.location}`,
+      `URL:${ev.url}`,
       'STATUS:CONFIRMED',
-      'END:VEVENT'
+      'END:VEVENT',
     );
   }
 
@@ -38,10 +39,9 @@ export function downloadIcsFile(): void {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'wedding-invitation.ics';
+  anchor.download = 'aditya-bimurta-reception.ics';
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
   URL.revokeObjectURL(url);
 }
-

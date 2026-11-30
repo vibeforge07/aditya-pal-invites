@@ -4,10 +4,12 @@ import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { EASE } from '../components/Reveal';
 import { useGuestName } from '../lib/bn';
+import { useLang } from '../lib/lang';
 import './Letter.css';
 
 export function Letter() {
-  const t = invite.letter;
+  const { lang } = useLang();
+  const t = invite[lang].letter;
   const guest = useGuestName();
   const [open, setOpen] = useState(false);
 
@@ -33,7 +35,7 @@ export function Letter() {
             <motion.p className="lt-blessing" {...line(0)}>{t.blessing}</motion.p>
             <motion.h2 className="lt-heading" {...line(0.1)}>{t.heading}</motion.h2>
             <motion.p className="lt-salute" {...line(0.2)}>
-              {guest ? `প্রিয় ${guest},` : t.salutation}
+              {guest ? t.guestSalutation.replace('{name}', guest) : t.salutation}
             </motion.p>
             {t.paragraphs.map((p, i) => (
               <motion.p key={i} className={i === t.paragraphs.length - 1 ? 'lt-note' : 'lt-para'} {...line(0.3 + i * 0.12)}>

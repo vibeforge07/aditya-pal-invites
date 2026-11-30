@@ -8,6 +8,7 @@ import { PinnedScene, useSceneProgress } from '../components/Scene';
 import { shower } from '../components/Petals';
 import { glide } from '../lib/glide';
 import { useGuestName } from '../lib/bn';
+import { useLang } from '../lib/lang';
 import './Opening.css';
 
 /**
@@ -19,7 +20,8 @@ export function Opening() {
   const sealRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
   const guest = useGuestName();
-  const t = invite.opening;
+  const { lang } = useLang();
+  const t = invite[lang].opening;
   const p = useSceneProgress(ref);
 
   // scroll story
@@ -64,7 +66,7 @@ export function Opening() {
   };
 
   const goNext = () => {
-    const next = document.getElementById('bride');
+    const next = document.getElementById('groom');
     if (!next) return;
     glide(lenis, next, 1.6);
   };
@@ -158,7 +160,7 @@ export function Opening() {
             transition={{ duration: 0.9, ease: EASE, delay: 1.6 }}
           >
             <motion.h1 style={{ color: nameColor }}>{t.names}</motion.h1>
-            <motion.p style={{ color: dateColor }}>{t.dateBn}</motion.p>
+            <motion.p style={{ color: dateColor }}>{t.date}</motion.p>
           </motion.div>
         </div>
 

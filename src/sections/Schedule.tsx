@@ -6,9 +6,9 @@ import { Img } from '../components/Img';
 import { Flourish } from '../components/Scene';
 import { toBnDigits } from '../lib/bn';
 import { downloadIcsFile } from '../lib/ics';
+import { useLang } from '../lib/lang';
 import './Schedule.css';
 
-type Lang = 'bn' | 'en';
 const DAY = 86_400_000;
 
 function useNow(): number {
@@ -39,11 +39,10 @@ function Digit({ value }: { value: string }) {
 }
 
 export function Schedule() {
-  const s = invite.schedule;
-  const [lang, setLang] = useState<Lang>('bn');
-  const t = s[lang];
+  const { lang, setLang } = useLang();
+  const t = invite[lang].schedule;
   const now = useNow();
-  const target = new Date(s.countdownTarget).getTime();
+  const target = new Date(invite.countdownTarget).getTime();
   const diff = target - now;
   const fmt = (n: number) => {
     const v = String(n).padStart(2, '0');
@@ -91,7 +90,7 @@ export function Schedule() {
           <Flourish inView className="sc-flourish" />
         </Reveal>
 
-        <div className={`sc-events ${lang === 'en' ? 'is-en' : ''}`}>
+        <div className={`sc-events ${t.events.length === 1 ? 'is-single' : ''} ${lang === 'en' ? 'is-en' : ''}`}>
           {t.events.map((e, i) => (
             <Reveal key={i} delay={i * 0.1} className="sc-item">
               <AnimatePresence mode="wait" initial={false}>
@@ -129,13 +128,32 @@ export function Schedule() {
           ) : (
             <p className="sc-msg">{diff > -DAY ? t.countdownToday : t.countdownDone}</p>
           )}
-          <button type="button" className="sc-cal" onClick={downloadIcsFile}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            {t.calendarButton}
-          </button>
+          <div className="sc-actions">
+            <a
+              className="sc-cal sc-map"
+              href={invite.receptionMapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.8 12 21 12 21Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              {t.mapButton}
+            </a>
+            <button type="button" className="sc-cal" onClick={downloadIcsFile}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              {t.calendarButton}
+            </button>
+          </div>
         </Reveal>
       </div>
       <Img srcs={['props-left']} className="sc-prop sc-prop-l" />

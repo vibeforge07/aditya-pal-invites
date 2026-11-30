@@ -6,11 +6,13 @@ import { Img } from '../components/Img';
 import { EASE } from '../components/Reveal';
 import { InkTitle, Flourish } from '../components/Scene';
 import { rain, shower } from '../components/Petals';
+import { useLang } from '../lib/lang';
 import './Footer.css';
 
 /** The last screen: the two of them walking off together, and two things to do. */
 export function Footer() {
-  const t = invite.footer;
+  const { lang } = useLang();
+  const t = invite[lang].footer;
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.8, once: true });
   const ink = useMotionValue(0);
@@ -30,7 +32,9 @@ export function Footer() {
   };
 
   const share = async () => {
-    const url = window.location.origin + window.location.pathname;
+    const urlObj = new URL(window.location.origin + window.location.pathname);
+    if (lang === 'en') urlObj.searchParams.set('lang', 'en');
+    const url = urlObj.toString();
     try {
       if (navigator.share) {
         await navigator.share({ title: t.shareText, text: t.shareText, url });
