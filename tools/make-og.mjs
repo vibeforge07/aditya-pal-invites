@@ -1,11 +1,11 @@
-// Generates public/og-image.jpg (1200x630) for WhatsApp / Open Graph link previews.
+// Generates public/og-banner.jpg (1200x630, baseline JPEG: WhatsApp can skip progressive ones) for WhatsApp / Open Graph link previews.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const IMG = path.join(ROOT, 'public', 'img');
-const OUT = path.join(ROOT, 'public', 'og-image.jpg');
+const OUT = path.join(ROOT, 'public', 'og-banner.jpg');
 
 const W = 1200;
 const H = 630;
@@ -94,7 +94,7 @@ await sharp(Buffer.from(bgSvg))
     { input: alpona, left: 580, top: 55 },
     { input: portrait, left: CARD_X, top: CARD_Y },
   ])
-  .jpeg({ quality: 86, mozjpeg: true })
+  .jpeg({ quality: 84, progressive: false })
   .toFile(OUT);
 
 const kb = Math.round(fs.statSync(OUT).size / 1024);
