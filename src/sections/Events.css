@@ -154,41 +154,6 @@
   color: var(--sindoor);
 }
 
-.ev-venue {
-  margin-top: 2px;
-  font-size: clamp(14px, 3.6vw, 18px);
-  color: var(--ink);
-  line-height: 1.35;
-}
-
-.ev-map {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(179, 18, 27, 0.35);
-  background: rgba(179, 18, 27, 0.08);
-  color: var(--sindoor);
-  font-size: clamp(13px, 3.2vw, 15px);
-  text-decoration: none;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.ev-map:hover {
-  background: var(--sindoor);
-  color: var(--ivory);
-}
-
-.ev-map svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-}
-
 /* wooden rollers with brass caps */
 .ev-rod {
   position: absolute;
@@ -286,7 +251,7 @@
     opacity: 1;
   }
   .ev-pic {
-    width: min(82%, 40svh * 1.33);
+    width: min(76%, 35svh * 1.33);
   }
 }
 

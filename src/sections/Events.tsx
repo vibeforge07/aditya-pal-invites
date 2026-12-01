@@ -7,7 +7,7 @@ import { toBnDigits } from '../lib/bn';
 import { useLang } from '../lib/lang';
 import './Events.css';
 
-const ROLL: [number, number] = [0.08, 0.25];
+const ROLL: [number, number] = [0.08, 0.2];
 const SLIDE: [number, number] = [0.22, 0.91];
 
 /**
@@ -24,7 +24,7 @@ function rest(s: number, n: number): number {
 
 /**
  * অনুষ্ঠান as a painted pata scroll: the two rollers start together, roll
- * apart, and reveal the Reception invitation panel.
+ * apart, and the five ceremonies slide past as you scroll.
  */
 export function Events() {
   const { lang } = useLang();
@@ -84,7 +84,7 @@ export function Events() {
         <motion.div className="ev-cloth" style={{ clipPath: clip, WebkitClipPath: clip }}>
           <span className="ev-band ev-band-top" aria-hidden="true" />
           <div className="ev-window" ref={windowRef}>
-            <motion.ol className={`ev-track ${n === 1 ? 'is-single' : ''}`} ref={trackRef} style={{ x: trackX }}>
+            <motion.ol className="ev-track" ref={trackRef} style={{ x: trackX }}>
               {t.items.map((e, i) => (
                 <li key={e.id} className={`ev-panel ev-${e.id} ${i === active ? 'is-on' : ''}`}>
                   <figure className="ev-pic">
@@ -94,24 +94,6 @@ export function Events() {
                     <h3 className="ev-name">{e.name}</h3>
                     <p className="ev-day">{e.day}</p>
                     <p className="ev-time">{e.time}</p>
-                    <p className="ev-venue">{e.venue}</p>
-                    <a
-                      className="ev-map"
-                      href={invite.receptionMapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.8 12 21 12 21Z"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                        />
-                        <circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
-                      </svg>
-                      {t.mapLabel}
-                    </a>
                   </div>
                 </li>
               ))}

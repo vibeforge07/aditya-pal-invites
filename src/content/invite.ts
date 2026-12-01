@@ -59,14 +59,12 @@ export interface LocalizedInvite {
   events: {
     title: string;
     hint: string;
-    mapLabel: string;
     items: {
       id: string;
       image: string;
       name: string;
       day: string;
       time: string;
-      venue: string;
     }[];
   };
   letter: {
@@ -212,15 +210,41 @@ export const invite = {
     events: {
       title: 'অনুষ্ঠান',
       hint: 'পট খুলছে, নিচে নামুন',
-      mapLabel: 'গুগল ম্যাপে দেখুন',
       items: [
+        {
+          id: 'aiburobhat',
+          image: 'event-aiburobhat',
+          name: 'আইবুড়ো ভাত',
+          day: 'রবিবার, ৯ই মাঘ ১৪৩৩',
+          time: 'দুপুর ১টা',
+        },
+        {
+          id: 'mehendi',
+          image: 'event-mehendi',
+          name: 'মেহেন্দি',
+          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
+          time: 'সন্ধে ৬টা',
+        },
+        {
+          id: 'gayeholud',
+          image: 'event-gayeholud',
+          name: 'গায়ে হলুদ',
+          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
+          time: 'সকাল ৯টা',
+        },
+        {
+          id: 'biye',
+          image: 'event-biye',
+          name: 'বিয়ে',
+          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
+          time: 'রাত ৮টা',
+        },
         {
           id: 'bouvat',
           image: 'event-bouvat',
-          name: 'বউভাত (প্রীতিভোজ)',
-          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)',
+          name: 'বউভাত',
+          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
           time: 'সন্ধে ৭টা থেকে',
-          venue: '“আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর',
         },
       ],
     },
@@ -347,16 +371,42 @@ export const invite = {
     },
     events: {
       title: 'Celebration',
-      hint: 'Unrolling the scroll',
-      mapLabel: 'View on Google Maps',
+      hint: 'Scroll down as the scroll opens',
       items: [
+        {
+          id: 'aiburobhat',
+          image: 'event-aiburobhat',
+          name: 'Aiburobhat',
+          day: 'Sunday, 24 January 2027',
+          time: '1:00 PM',
+        },
+        {
+          id: 'mehendi',
+          image: 'event-mehendi',
+          name: 'Mehendi',
+          day: 'Monday, 25 January 2027',
+          time: '6:00 PM',
+        },
+        {
+          id: 'gayeholud',
+          image: 'event-gayeholud',
+          name: 'Gaye Holud',
+          day: 'Tuesday, 26 January 2027',
+          time: '9:00 AM',
+        },
+        {
+          id: 'biye',
+          image: 'event-biye',
+          name: 'Wedding',
+          day: 'Tuesday, 26 January 2027',
+          time: '8:00 PM',
+        },
         {
           id: 'bouvat',
           image: 'event-bouvat',
           name: 'Wedding Reception',
-          day: 'Thursday, 28 January 2027 (13th Magh 1433)',
+          day: 'Thursday, 28 January 2027',
           time: '7:00 PM onwards',
-          venue: '“Alo Tourism” - KMDA Park, Chandannagar',
         },
       ],
     },
