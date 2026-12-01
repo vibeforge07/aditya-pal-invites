@@ -158,7 +158,7 @@
    both sides; each box is as wide as its own picture (width / height of
    family-groom.webp and family-bride.webp). */
 .fm-fam-groom .fm-stand {
-  width: calc(var(--figh) * 0.775);
+  width: calc(var(--figh) * 0.653);
 }
 
 .fm-fam-bride .fm-stand {
