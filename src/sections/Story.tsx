@@ -9,7 +9,7 @@ import './Story.css';
 type Pt = { x: number; y: number };
 
 /** Where the saree and the uttariyo are tied in the গাঁটছড়া painting. */
-const ART_KNOT = { x: 0.465, y: 0.655 };
+const ART_KNOT = { x: 0.495, y: 0.615 };
 const START = 0.46;
 const END = 0.94;
 

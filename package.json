@@ -9,6 +9,7 @@
     "preview": "vite preview --port 5241",
     "img": "node tools/process-images.mjs",
     "img:phone": "node tools/bake-phone.mjs",
+    "og": "node tools/make-og.mjs",
     "favicon": "node tools/make-favicon.mjs"
   },
   "dependencies": {

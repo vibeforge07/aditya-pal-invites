@@ -13,6 +13,12 @@ import './Groom.css';
 
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 
+const FACE: Record<string, [number, number]> = {
+  'groom-bg': [0.55, 0.2],
+  'bor-hero': [0.48, 0.28],
+  'bor-hero-desk': [0.51, 0.3],
+};
+
 // strand lengths (share of the stage height), repeated across the curtain
 const LENGTHS = [0.97, 0.8, 0.9, 0.74, 1, 0.84, 0.93, 0.78];
 
@@ -107,7 +113,8 @@ export function Groom() {
 
   const bless = () => {
     const r = artRef.current?.getBoundingClientRect();
-    if (r) visit(r.left + r.width * 0.55, r.top + r.height * (arch ? 0.2 : 0.4));
+    const face = FACE[pick] ?? [0.5, 0.3];
+    if (r) visit(r.left + r.width * face[0], r.top + r.height * (face[1] - 0.06));
   };
 
   return (
