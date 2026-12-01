@@ -209,7 +209,8 @@ export const invite = {
         { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'আদিত্য পাল', nick: 'রনি' },
         { label: 'পিতা', value: 'শ্রী তপন কুমার পাল' },
         { label: 'মাতা', value: 'শ্রীমতী অনিতা পাল' },
-        { label: 'নিবাস', value: 'সৌলী বটতলা, চন্দননগর, হুগলি - ৭১২১৩৬' },
+        { label: 'বোন', value: 'অর্পিতা পাল', nick: 'সুম্বুল' },
+        { label: 'নিবাস', value: 'সাউলি বটতলা, চন্দননগর, হুগলি - ৭১২১৩৬' },
       ],
       bride: [
         { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'বিমূর্ত্তা মজুমদার', nick: 'গুরিয়া' },
@@ -377,6 +378,7 @@ export const invite = {
         { label: 'Groom', value: 'Aditya Pal', nick: 'Rony' },
         { label: 'Father', value: 'Sri Tapan Kumar Pal' },
         { label: 'Mother', value: 'Smt. Anita Pal' },
+        { label: 'Sister', value: 'Arpita Pal', nick: 'Sumbul' },
         { label: 'Residence', value: 'Sauli Battala, Chandannagar, Hooghly 712136' },
       ],
       bride: [

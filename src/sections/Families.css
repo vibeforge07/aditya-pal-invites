@@ -322,6 +322,11 @@
   font-weight: 400;
 }
 
+.fm-row:not(.fm-row-main) .fm-nick {
+  font-size: inherit;
+  color: inherit;
+}
+
 /* ---------- the red-and-gold thread between the two houses ---------- */
 .fm-thread {
   position: absolute;
@@ -470,8 +475,8 @@
   .fm-row {
     flex-direction: column;
     gap: 0;
-    line-height: 1.3;
-    margin-top: 10px;
+    line-height: 1.28;
+    margin-top: 8px;
   }
   .fm-row:first-child {
     margin-top: 0;
