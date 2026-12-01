@@ -84,11 +84,13 @@
 
 .br-line {
   margin-top: auto;
-  padding: 7px 16px 8px;
+  max-width: calc(100% - 24px);
+  padding: 7px 22px 8px;
   border-radius: 999px;
   background: rgba(255, 244, 214, 0.88);
   box-shadow: 0 4px 16px rgba(80, 20, 10, 0.18);
-  font-size: clamp(16px, 4.3vw, 21px);
+  font-size: clamp(15px, 4vw, 21px);
+  text-wrap: balance;
   color: #6E1414;
 }
 

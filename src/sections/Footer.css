@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 70%;
+  object-position: 50% 30%;
 }
 
 .ft-shade {
@@ -33,12 +33,17 @@
 }
 
 .has-art .ft-shade {
-  background: linear-gradient(180deg, rgba(40, 6, 4, 0.75), rgba(40, 6, 4, 0.25) 42%, transparent 60%);
+  background: linear-gradient(0deg, rgba(40, 6, 4, 0.86), rgba(40, 6, 4, 0.5) 34%, transparent 58%);
 }
 
+/* the words sit low, over their clothes, so both faces stay clear */
 .ft.has-art {
-  justify-content: flex-start;
-  padding-top: max(9svh, 60px);
+  justify-content: flex-end;
+  padding-bottom: max(5svh, 28px);
+}
+
+.ft.has-art .ft-line {
+  font-size: clamp(54px, 13vw, 104px) !important;
 }
 
 .ft-orn {
@@ -119,6 +124,10 @@
 }
 
 @media (max-width: 1023px) {
+  /* centre the space between the two faces on a tall phone */
+  .ft-img {
+    object-position: 80% 30%;
+  }
   .ft-btn {
     backdrop-filter: none;
   }

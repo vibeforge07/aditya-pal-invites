@@ -271,6 +271,7 @@
 
 .fm-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
   gap: 8px;
@@ -288,6 +289,7 @@
 }
 
 .fm-row dd {
+  text-wrap: balance;
   font-size: clamp(16px, 4.3vw, 21px);
   color: #fff1d6;
 }
@@ -416,25 +418,30 @@
     font-size: clamp(56px, 5.2vw, 88px);
   }
   .fm-court {
-    padding-inline: 11vw;
+    padding-inline: 3.5vw;
     grid-template-columns: 1fr auto auto auto 1fr;
     grid-template-areas: 'ng fg gh fb nb';
     column-gap: 1.6vw;
   }
   .fm-names {
+    position: relative;
+    z-index: 2;
     width: auto;
-    max-width: 380px;
+    max-width: 400px;
     align-self: start;
     margin-top: calc(var(--figh) * 0.04);
   }
   .fm-names-groom {
     grid-area: ng;
     justify-self: end;
+    /* clear the alpana under the family */
+    margin-right: calc(var(--figw) * 0.2);
     text-align: right;
   }
   .fm-names-bride {
     grid-area: nb;
     justify-self: start;
+    margin-left: calc(var(--figw) * 0.2);
     text-align: left;
   }
   /* a name plate: small gold label over each name */
@@ -465,7 +472,7 @@
     text-wrap: balance;
   }
   .fm-row-main dd {
-    font-size: clamp(40px, 3.5vw, 54px);
+    font-size: clamp(34px, 3vw, 50px);
     line-height: 1.05;
   }
   .fm-row-main {
@@ -487,14 +494,14 @@
     font-size: 30px;
   }
   .fm-prop {
-    width: min(17vw, 26svh);
-    bottom: 2svh;
+    width: min(12vw, 20svh);
+    bottom: 1.5svh;
   }
   .fm-prop-l {
-    left: 3vw;
+    left: 1.2vw;
   }
   .fm-prop-r {
-    right: 3vw;
+    right: 1.2vw;
   }
 }
 

@@ -39,7 +39,9 @@
   position: relative;
   background: var(--ivory) url('/img/card-paper.webp') center / 100% 100% no-repeat;
   border-radius: 6px;
-  padding: clamp(46px, 11vw, 78px) clamp(28px, 9vw, 70px);
+  /* the printed red border sits 9% in from each side and about 7% from the
+     top and bottom: keep every line inside it */
+  padding: clamp(76px, 13vw, 100px) calc(9% + clamp(14px, 2.8vw, 30px));
   text-align: center;
   box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55);
   color: var(--ink);
@@ -102,8 +104,9 @@
 
 .lt-sign strong {
   font-weight: 400;
-  font-size: 19px;
+  font-size: clamp(16px, 4.3vw, 19px);
   color: var(--sindoor);
+  text-wrap: balance;
 }
 
 /* The two doors of the folded card */

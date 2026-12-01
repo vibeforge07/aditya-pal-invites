@@ -188,10 +188,12 @@
 
 .gr-line {
   margin-top: auto;
-  padding: 7px 16px 8px;
+  max-width: calc(100% - 24px);
+  padding: 7px 22px 8px;
   border-radius: 999px;
   background: rgba(37, 4, 6, 0.72);
-  font-size: clamp(16px, 4.3vw, 21px);
+  font-size: clamp(15px, 4vw, 21px);
+  text-wrap: balance;
   color: #F2D58F;
 }
 
