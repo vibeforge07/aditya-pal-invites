@@ -1,9 +1,9 @@
 /* ---------- a wedding-house courtyard: red wall, red-oxide floor ---------- */
 .fm .pin-stage {
   /* phone */
-  --head-top: max(4svh, 29vw);
-  --court-top: calc(var(--head-top) + 120px);
-  --figw: min(37vw, 20svh);
+  --head-top: max(3.5svh, 22vw);
+  --court-top: calc(var(--head-top) + 104px);
+  --figw: min(34vw, 18svh);
   --figh: calc(var(--figw) * 1.4);
   --horizon: calc(var(--court-top) + var(--figh) * 0.58);
   --ghatw: min(15vw, 9svh);
@@ -132,7 +132,7 @@
   justify-content: center;
   align-items: end;
   column-gap: 2vw;
-  row-gap: calc(var(--figw) * 0.24 + 40px);
+  row-gap: calc(var(--figw) * 0.22 + 32px);
   z-index: 1;
 }
 
@@ -282,36 +282,39 @@
 }
 
 .fm-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 8px;
-  line-height: 1.5;
+  display: block;
+  line-height: 1.42;
+  margin-top: 2px;
+}
+
+.fm-row dt,
+.fm-row dd {
+  display: inline;
 }
 
 .fm-row dt {
-  font-size: clamp(15px, 3.8vw, 18px);
+  font-size: clamp(14px, 3.6vw, 17px);
   color: var(--gold);
   white-space: nowrap;
 }
 
 .fm-row dt::after {
-  content: ' :';
+  content: ' : ';
 }
 
 .fm-row dd {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-  font-size: clamp(16px, 4.3vw, 21px);
+  font-size: clamp(14.5px, 3.9vw, 19px);
   color: #fff1d6;
+}
+
+.fm-row-main {
+  margin-top: 0;
+  margin-bottom: 4px;
 }
 
 .fm-row-main dd {
   font-family: var(--font-title);
-  font-size: clamp(25px, 6.6vw, 36px);
+  font-size: clamp(24px, 6.2vw, 34px);
   color: #ffd98a;
 }
 
@@ -378,14 +381,14 @@
   position: absolute;
   inset: auto 0 var(--lift);
   height: 0;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
 }
 
 .fm-prop {
   position: absolute;
-  bottom: 1svh;
-  width: min(40vw, 19svh);
+  bottom: 0.5svh;
+  width: min(30vw, 13svh);
   height: auto;
   filter: drop-shadow(0 10px 8px rgba(30, 0, 2, 0.5));
 }
@@ -473,10 +476,15 @@
   }
   /* a name plate: small gold label over each name */
   .fm-row {
+    display: flex;
     flex-direction: column;
     gap: 0;
     line-height: 1.28;
     margin-top: 8px;
+  }
+  .fm-row dt,
+  .fm-row dd {
+    display: block;
   }
   .fm-row:first-child {
     margin-top: 0;

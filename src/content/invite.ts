@@ -227,7 +227,7 @@ export const invite = {
           id: 'aiburobhat',
           image: 'event-aiburobhat',
           name: 'আইবুড়ো ভাত',
-          day: 'রবিবার, ৯ই মাঘ ১৪৩৩',
+          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
           time: 'দুপুর ১টা',
         },
         {
@@ -396,7 +396,7 @@ export const invite = {
           id: 'aiburobhat',
           image: 'event-aiburobhat',
           name: 'Aiburobhat',
-          day: 'Sunday, 24 January 2027',
+          day: 'Monday, 25 January 2027',
           time: '1:00 PM',
         },
         {
