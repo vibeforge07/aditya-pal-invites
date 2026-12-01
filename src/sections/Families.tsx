@@ -118,6 +118,7 @@ function Names({ side, opacity }: { side: Side; opacity: MotionValue<number> }) 
             ) : (
               <span className={i === 0 ? 'fm-given' : undefined}>{r.value}</span>
             )}
+            {r.nick && <span className="fm-nick"> ({r.nick})</span>}
           </dd>
         </div>
       ))}

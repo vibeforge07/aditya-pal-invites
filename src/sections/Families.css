@@ -300,6 +300,13 @@
   color: #ffd98a;
 }
 
+.fm-nick {
+  font-family: var(--font-bangla);
+  font-size: clamp(16px, 4.2vw, 20px);
+  color: #fbe3b8;
+  font-weight: 400;
+}
+
 /* ---------- the red-and-gold thread between the two houses ---------- */
 .fm-thread {
   position: absolute;
@@ -489,6 +496,11 @@
   }
   .fm-given {
     display: block;
+  }
+  .fm-nick {
+    display: inline-block;
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.4;
   }
   .fm-caption {
     font-size: 30px;

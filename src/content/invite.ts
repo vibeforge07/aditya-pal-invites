@@ -2,6 +2,7 @@ export interface FamilyRow {
   label: string;
   honor?: string;
   value: string;
+  nick?: string;
 }
 
 export interface LocalizedInvite {
@@ -12,6 +13,8 @@ export interface LocalizedInvite {
     brideShort: string;
   };
   opening: {
+    deityBlessing: string;
+    deityAlt: string;
     blessing: string;
     titleTop: string;
     titleBottom: string;
@@ -75,6 +78,8 @@ export interface LocalizedInvite {
     paragraphs: string[];
     closing: string;
     signers: string[];
+    requestLabel: string;
+    requestFrom: string;
   };
   schedule: {
     title: string;
@@ -143,6 +148,8 @@ export const invite = {
       brideShort: 'বিমূর্ত্তা',
     },
     opening: {
+      deityBlessing: 'শ্রী শ্রী মা কালীর আশীর্বাদে',
+      deityAlt: 'শ্রী শ্রী মা কালী',
       blessing: '॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥',
       titleTop: 'শুভ',
       titleBottom: 'বউভাত',
@@ -195,13 +202,13 @@ export const invite = {
       },
       ghatLabel: 'মঙ্গলঘট',
       groom: [
-        { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'আদিত্য পাল' },
+        { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'আদিত্য পাল', nick: 'রনি' },
         { label: 'পিতা', value: 'শ্রী তপন কুমার পাল' },
         { label: 'মাতা', value: 'শ্রীমতী অনিতা পাল' },
         { label: 'নিবাস', value: 'সৌলী বটতলা, চন্দননগর, হুগলি - ৭১২১৩৬' },
       ],
       bride: [
-        { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'বিমূর্ত্তা মজুমদার' },
+        { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'বিমূর্ত্তা মজুমদার', nick: 'গুরিয়া' },
         { label: 'পিতা', value: 'শ্রী বিশ্বজিৎ মজুমদার' },
         { label: 'মাতা', value: 'শ্রীমতী মিতা মজুমদার' },
         { label: 'নিবাস', value: 'মোরান রোড বাই লেন, চন্দননগর, হুগলি - ৭১২১৩৭' },
@@ -254,13 +261,15 @@ export const invite = {
       salutation: 'মহাশয় / মহাশয়া,',
       guestSalutation: 'প্রিয় {name},',
       paragraphs: [
-        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় আদিত্য পালের শুভ পরিণয় সম্পন্ন হতে চলেছে মোরান রোড বাই লেন, চন্দননগর নিবাসী শ্রী বিশ্বজিৎ মজুমদার ও শ্রীমতী মিতা মজুমদারের কন্যা কল্যাণীয়া বিমূর্ত্তা মজুমদারের সঙ্গে।',
+        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় আদিত্য পাল (রনি)-র শুভ পরিণয় সম্পন্ন হতে চলেছে মোরান রোড বাই লেন, চন্দননগর নিবাসী শ্রী বিশ্বজিৎ মজুমদার ও শ্রীমতী মিতা মজুমদারের কন্যা কল্যাণীয়া বিমূর্ত্তা মজুমদার (গুরিয়া)-র সঙ্গে।',
         'এই শুভ লগ্নে আগামী ১৩ই মাঘ ১৪৩৩, বৃহস্পতিবার (ইং ২৮শে জানুয়ারি ২০২৭), সন্ধে ৭টা থেকে “আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
         'উক্ত প্রীতিভোজে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
         'পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
       ],
       closing: 'বিনীত',
       signers: ['শ্রী তপন কুমার পাল', 'শ্রীমতী অনিতা পাল ও পাল পরিবার'],
+      requestLabel: 'বিশেষ অনুরোধে',
+      requestFrom: 'ঠাকুমা শ্রীমতী স্বর্ণলতা পাল',
     },
     schedule: {
       title: 'দিনক্ষণ',
@@ -305,6 +314,8 @@ export const invite = {
       brideShort: 'Bimurta',
     },
     opening: {
+      deityBlessing: 'With the Blessings of Maa Kali',
+      deityAlt: 'Maa Kali',
       blessing: '|| Sri Sri Prajapataye Namah ||',
       titleTop: 'Wedding',
       titleBottom: 'Reception',
@@ -357,13 +368,13 @@ export const invite = {
       },
       ghatLabel: 'Mangal Ghat',
       groom: [
-        { label: 'Groom', value: 'Aditya Pal' },
+        { label: 'Groom', value: 'Aditya Pal', nick: 'Rony' },
         { label: 'Father', value: 'Sri Tapan Kumar Pal' },
         { label: 'Mother', value: 'Smt. Anita Pal' },
         { label: 'Residence', value: 'Sauli Battala, Chandannagar, Hooghly 712136' },
       ],
       bride: [
-        { label: 'Bride', value: 'Bimurta Majumder' },
+        { label: 'Bride', value: 'Bimurta Majumder', nick: 'Guria' },
         { label: 'Father', value: 'Sri Biswajit Majumder' },
         { label: 'Mother', value: 'Smt. Mita Majumder' },
         { label: 'Residence', value: 'Moran Road Bye Lane, Chandannagar, Hooghly 712137' },
@@ -416,13 +427,15 @@ export const invite = {
       salutation: 'Dear Guest,',
       guestSalutation: 'Dear {name},',
       paragraphs: [
-        'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Aditya Pal and Bimurta Majumder, daughter of Sri Biswajit Majumder and Smt. Mita Majumder of Moran Road Bye Lane, Chandannagar.',
+        'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Aditya Pal (Rony) and Bimurta Majumder (Guria), daughter of Sri Biswajit Majumder and Smt. Mita Majumder of Moran Road Bye Lane, Chandannagar.',
         'Please join us on Thursday, 28th January 2027 (13th Magh 1433), from 7:00 PM onwards at “Alo Tourism” - KMDA Park, Chandannagar, to bless the newlyweds and share an evening of warmth and celebration.',
         'Your gracious presence with family will make this occasion truly memorable for us.',
         'Kindly treat this invitation as our personal call.',
       ],
       closing: 'Warm regards,',
       signers: ['Sri Tapan Kumar Pal', 'Smt. Anita Pal & Pal Family'],
+      requestLabel: 'With Loving Request From',
+      requestFrom: 'Grandmother Smt. Swarnalata Pal',
     },
     schedule: {
       title: 'Programme',

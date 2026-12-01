@@ -1,6 +1,7 @@
 .lt {
   background: var(--maroon);
   isolation: isolate;
+  padding-block: clamp(86px, 15vw, 136px) clamp(64px, 10vw, 120px);
 }
 
 .lt-orn {
@@ -106,6 +107,27 @@
   font-weight: 400;
   font-size: clamp(16px, 4.3vw, 19px);
   color: var(--sindoor);
+  text-wrap: balance;
+}
+
+.lt-request {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(184, 138, 44, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lt-request span {
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.lt-request strong {
+  font-weight: 400;
+  font-size: clamp(15.5px, 4.1vw, 18.5px);
+  color: var(--maroon);
   text-wrap: balance;
 }
 

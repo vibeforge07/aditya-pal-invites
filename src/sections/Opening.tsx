@@ -138,6 +138,24 @@ export function Opening() {
         </motion.div>
 
         <div className="op-inner">
+          <motion.div className="op-deity" style={{ opacity: paisFade }}>
+            <motion.div
+              className="op-deity-frame"
+              initial={{ opacity: 0, scale: 0.86 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
+            >
+              <img src="/img/ishta-devi.webp" alt={t.deityAlt} draggable={false} />
+            </motion.div>
+            <motion.p
+              className="op-deity-text"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE, delay: 0.18 }}
+            >
+              {t.deityBlessing}
+            </motion.p>
+          </motion.div>
           <motion.p
             className="op-blessing"
             style={{ color: blessingColor, backgroundColor: blessingBg, borderColor: blessingBorder }}
