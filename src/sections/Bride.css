@@ -23,7 +23,7 @@
 /* the painting: below the top title band on phone so her face and mukut stay clear */
 .br-art {
   position: absolute;
-  inset: 20svh 0 0;
+  inset: 22svh 0 0;
   overflow: hidden;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -60,14 +60,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(9.5svh, 76px) 16px max(4svh, 24px);
+  padding: max(11.5svh, 92px) 16px max(4svh, 24px);
   text-align: center;
   z-index: 2;
   pointer-events: none;
 }
 
 .br-title {
-  font-size: clamp(34px, 9.4vw, 54px);
+  font-size: clamp(32px, 9vw, 52px);
   color: #A9101A;
   text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
   filter: url(#paint);
@@ -80,6 +80,14 @@
 .br-flourish {
   margin-top: 2px;
   color: #A9101A;
+}
+
+.br-nick {
+  margin-top: 2px;
+  font-size: clamp(16px, 4.2vw, 22px);
+  letter-spacing: 0.06em;
+  color: #8C0F17;
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.8);
 }
 
 .br-line {

@@ -91,6 +91,8 @@ export function Bride() {
   const lightsY = useTransform(p, [0.5, 0.64], [-14, 0]);
   const title = useWindow(p, 0.46, 0.64);
   const flourish = useWindow(p, 0.58, 0.72);
+  const nickO = useTransform(p, [0.62, 0.74], [0, 1]);
+  const nickY = useTransform(p, [0.62, 0.74], [8, 0]);
   const drop = useWindow(p, 0.64, 0.8);
   const mukutY = useTransform(drop, [0, 0.7, 0.85, 1], ['-1400%', '4%', '-6%', '0%']);
   const mukutRotate = useTransform(drop, [0, 0.7, 0.85, 1], [-26, 7, -3, 0]);
@@ -149,6 +151,9 @@ export function Bride() {
           )}
         </InkTitle>
         <Flourish progress={flourish} className="br-flourish" />
+        <motion.p className="br-nick" style={{ opacity: nickO, y: nickY }}>
+          {t.nick}
+        </motion.p>
         <motion.p className="br-line" style={{ opacity: lineOpacity, y: lineY }}>
           {line}
         </motion.p>

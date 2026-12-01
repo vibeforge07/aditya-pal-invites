@@ -88,7 +88,7 @@
 
 /* the cute painting sits below the top title band on phone so his face is never covered */
 .gr-is-full .gr-frame {
-  inset: 21svh 0 0;
+  inset: 23svh 0 0;
 }
 
 .gr-is-full .gr-img {
@@ -166,14 +166,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(9.5svh, 76px) 16px max(4svh, 24px);
+  padding: max(11.5svh, 92px) 16px max(4svh, 24px);
   text-align: center;
   z-index: 2;
   pointer-events: none;
 }
 
 .gr-title {
-  font-size: clamp(34px, 9.2vw, 52px);
+  font-size: clamp(32px, 8.8vw, 50px);
   color: #FFF1D6;
   text-shadow: 0 0 26px rgba(255, 186, 92, 0.35), 0 2px 0 rgba(60, 4, 8, 0.5);
 }
@@ -184,6 +184,14 @@
 
 .gr-flourish {
   color: #E9C982;
+}
+
+.gr-nick {
+  margin-top: 2px;
+  font-size: clamp(16px, 4.2vw, 22px);
+  letter-spacing: 0.06em;
+  color: #FFE4A3;
+  text-shadow: 0 1px 6px rgba(37, 4, 6, 0.65);
 }
 
 .gr-line {

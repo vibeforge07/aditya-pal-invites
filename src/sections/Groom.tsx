@@ -82,6 +82,8 @@ export function Groom() {
   const swing = useTransform(p, [0, 0.03, 0.06], [0, 3, 0]);
   const title = useWindow(p, 0.36, 0.54);
   const flourish = useWindow(p, 0.46, 0.6);
+  const nickO = useTransform(p, [0.5, 0.62], [0, 1]);
+  const nickY = useTransform(p, [0.5, 0.62], [8, 0]);
   const drop = useWindow(p, 0.56, 0.7);
   const toporY = useTransform(drop, [0, 0.62, 0.8, 0.92, 1], ['-1600%', '5%', '-8%', '2%', '0%']);
   const toporRotate = useTransform(drop, [0, 0.62, 0.8, 0.92, 1], [-40, 26, 9, 18, 15]);
@@ -157,6 +159,9 @@ export function Groom() {
           )}
         </InkTitle>
         <Flourish progress={flourish} className="gr-flourish" />
+        <motion.p className="gr-nick" style={{ opacity: nickO, y: nickY }}>
+          {t.nick}
+        </motion.p>
         <motion.p className="gr-line" style={{ opacity: lineOpacity, y: lineY }}>
           {t.line}
         </motion.p>
@@ -169,7 +174,7 @@ export function Groom() {
             style={{
               left: spot.x,
               top: spot.y,
-              width: spot.w * 0.42,
+              width: spot.w * 0.38,
               y: toporY,
               rotate: toporRotate,
               opacity: toporOpacity,

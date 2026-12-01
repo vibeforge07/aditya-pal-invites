@@ -27,6 +27,7 @@ export interface LocalizedInvite {
   groom: {
     kicker: string;
     title: string;
+    nick: string;
     line: string;
     cue: string;
     hatLabel: string;
@@ -34,6 +35,7 @@ export interface LocalizedInvite {
   bride: {
     kicker: string;
     title: string;
+    nick: string;
     line: string;
     lineDoor: string;
     knockPrompt: string;
@@ -148,8 +150,8 @@ export const invite = {
       brideShort: 'বিমূর্ত্তা',
     },
     opening: {
-      deityBlessing: 'শ্রী শ্রী মা কালীর আশীর্বাদে',
-      deityAlt: 'শ্রী শ্রী মা কালী',
+      deityBlessing: 'মা শান্তিশ্বরীর আশীর্বাদে',
+      deityAlt: 'মা শান্তিশ্বরী',
       blessing: '॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥',
       titleTop: 'শুভ',
       titleBottom: 'বউভাত',
@@ -162,6 +164,7 @@ export const invite = {
     groom: {
       kicker: 'বর',
       title: 'আমাদের আদিত্য',
+      nick: '(রনি)',
       line: 'টোপরটা এখনও সোজা করে পরতে শেখেনি।',
       cue: 'পর্দা সরান',
       hatLabel: 'টোপর সোজা করুন',
@@ -169,6 +172,7 @@ export const invite = {
     bride: {
       kicker: 'কনে',
       title: 'আমাদের বিমূর্ত্তা',
+      nick: '(গুরিয়া)',
       line: 'লজ্জা পাচ্ছে, তাই জানলার আড়ালে।',
       lineDoor: 'লজ্জা পাচ্ছে, তবু হাসিটা লুকোতে পারছে না।',
       knockPrompt: 'কড়া নাড়ুন',
@@ -314,8 +318,8 @@ export const invite = {
       brideShort: 'Bimurta',
     },
     opening: {
-      deityBlessing: 'With the Blessings of Maa Kali',
-      deityAlt: 'Maa Kali',
+      deityBlessing: 'With the Blessings of Maa Shantiswari',
+      deityAlt: 'Maa Shantiswari',
       blessing: '|| Sri Sri Prajapataye Namah ||',
       titleTop: 'Wedding',
       titleBottom: 'Reception',
@@ -328,6 +332,7 @@ export const invite = {
     groom: {
       kicker: 'Groom',
       title: 'Our Groom Aditya',
+      nick: '(Rony)',
       line: "Still hasn't quite mastered wearing the topor straight.",
       cue: 'Part the curtain',
       hatLabel: 'Straighten the topor',
@@ -335,6 +340,7 @@ export const invite = {
     bride: {
       kicker: 'Bride',
       title: 'Our Bride Bimurta',
+      nick: '(Guria)',
       line: 'Shy behind the window, glowing with grace.',
       lineDoor: 'Shy behind the door, yet unable to hide her smile.',
       knockPrompt: 'Knock on the door',
