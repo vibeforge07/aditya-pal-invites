@@ -3,10 +3,10 @@
   /* phone */
   --head-top: max(4svh, 29vw);
   --court-top: calc(var(--head-top) + 120px);
-  --figw: min(36vw, 19svh);
+  --figw: min(37vw, 20svh);
   --figh: calc(var(--figw) * 1.4);
   --horizon: calc(var(--court-top) + var(--figh) * 0.58);
-  --ghatw: min(17vw, 9svh);
+  --ghatw: min(15vw, 9svh);
   --gold: #e9c46a;
   background:
     radial-gradient(ellipse 72% 48% at 50% 42%, rgba(255, 170, 90, 0.38), rgba(255, 140, 60, 0) 70%),
@@ -154,6 +154,17 @@
   height: var(--figh);
 }
 
+/* Both families stand the same height, so the people are the same size on
+   both sides; each box is as wide as its own picture (width / height of
+   family-groom.webp and family-bride.webp). */
+.fm-fam-groom .fm-stand {
+  width: calc(var(--figh) * 0.775);
+}
+
+.fm-fam-bride .fm-stand {
+  width: calc(var(--figh) * 0.689);
+}
+
 /* warm lamp-light behind each family */
 .fm-stand::before {
   content: '';
@@ -266,6 +277,7 @@
   grid-area: nm;
   justify-self: center;
   width: min(100vw - 32px, 440px);
+  max-width: calc(100vw - 32px);
   text-align: center;
 }
 
@@ -289,6 +301,9 @@
 }
 
 .fm-row dd {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-wrap: balance;
   font-size: clamp(16px, 4.3vw, 21px);
   color: #fff1d6;

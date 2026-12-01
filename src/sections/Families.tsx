@@ -52,7 +52,8 @@ function Family({
   const hop = useAnimationControls();
   // Groom's side invites first on the left; Bride's side joins from the right.
   const dir = side === 'groom' ? -1 : 1;
-  const [a, b] = side === 'groom' ? [0.05, 0.3] : [0.11, 0.36];
+  // both are standing before the first names appear (0.3), so a paused screen never shows one half-way in
+  const [a, b] = side === 'groom' ? [0.05, 0.27] : [0.09, 0.3];
   const walk = useWindow(p, a, b);
   const x = useTransform(walk, [0, 1], [`${dir * 64}vw`, '0vw']);
   const opacity = useTransform(walk, [0, 0.12], [0, 1]);
