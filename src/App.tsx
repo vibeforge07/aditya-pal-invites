@@ -16,6 +16,7 @@ import { Prajapati } from './components/Prajapati';
 import { PaintDefs } from './components/Scene';
 import { MusicPlayer } from './components/MusicPlayer';
 import { LangToggle } from './components/LangToggle';
+import { AutoScroll } from './components/AutoScroll';
 import { useIsDesktop } from './components/Img';
 import { LangProvider } from './lib/lang';
 import { warmUp } from './lib/phoneArt';
@@ -42,6 +43,7 @@ export function App() {
           <PaintDefs />
           <LangToggle />
           <MusicPlayer />
+          <AutoScroll />
           {desktop && <FootprintsProgress />}
           <Petals />
           <Prajapati />

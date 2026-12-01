@@ -1,0 +1,47 @@
+/* Auto-scroll play / pause, bottom left, out of the way of the art */
+.auto-btn {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 45;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(255, 248, 231, 0.9);
+  border: 1.5px solid rgba(184, 138, 44, 0.45);
+  box-shadow: 0 4px 16px rgba(110, 15, 20, 0.14);
+  color: var(--maroon);
+  font-family: var(--font-bangla);
+  font-size: 13px;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s ease, padding 0.3s ease;
+}
+
+.auto-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* while it plays, only the small pause icon shows */
+.auto-btn.is-running {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+  opacity: 0.75;
+}
+
+.auto-btn.is-running .auto-label {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .auto-btn {
+    left: 24px;
+    bottom: 24px;
+  }
+}
