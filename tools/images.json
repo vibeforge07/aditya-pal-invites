@@ -527,5 +527,17 @@
       772
     ],
     "erode": 1
+  },
+  {
+    "name": "opening-floral-strip",
+    "key": "magenta",
+    "mode": "flood",
+    "holes": 120,
+    "trim": true,
+    "size": [
+      1920,
+      260
+    ],
+    "erode": 1
   }
 ]

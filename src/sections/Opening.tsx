@@ -78,6 +78,14 @@ export function Opening() {
           <Img srcs={['opening-bg']} wide="opening-bg-wide" className="op-bg" eager />
         </motion.div>
 
+        <motion.div className="op-kolka op-kolka-l" style={{ opacity: early }} aria-hidden="true">
+          <img src="/img/kolka-corner.webp" alt="" draggable={false} />
+        </motion.div>
+        <motion.div className="op-kolka op-kolka-r" style={{ opacity: early }} aria-hidden="true">
+          <img src="/img/kolka-corner.webp" alt="" draggable={false} />
+        </motion.div>
+        <motion.div className="op-floral" style={{ opacity: early }} aria-hidden="true" />
+
         <div className="op-inner">
           <motion.p className="op-blessing" style={{ opacity: early }}>
             <motion.span

@@ -169,7 +169,7 @@ export function Groom() {
             style={{
               left: spot.x,
               top: spot.y,
-              width: spot.w * 0.48,
+              width: spot.w * 0.42,
               y: toporY,
               rotate: toporRotate,
               opacity: toporOpacity,

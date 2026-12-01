@@ -162,7 +162,7 @@ export function Bride() {
             style={{
               left: spot.x,
               top: spot.y,
-              width: spot.w * 0.66,
+              width: spot.w * 0.56,
               y: mukutY,
               rotate: mukutRotate,
               opacity: mukutOpacity,

@@ -154,14 +154,14 @@ export const invite = {
     },
     groom: {
       kicker: 'বর',
-      title: 'আমাদের আদিত্যর বউভাত',
+      title: 'আমাদের আদিত্য',
       line: 'টোপরটা এখনও সোজা করে পরতে শেখেনি।',
       cue: 'পর্দা সরান',
       hatLabel: 'টোপর সোজা করুন',
     },
     bride: {
       kicker: 'কনে',
-      title: 'আমাদের নববধূ বিমূর্ত্তা',
+      title: 'আমাদের বিমূর্ত্তা',
       line: 'লজ্জা পাচ্ছে, তাই জানলার আড়ালে।',
       lineDoor: 'লজ্জা পাচ্ছে, তবু হাসিটা লুকোতে পারছে না।',
       knockPrompt: 'কড়া নাড়ুন',
@@ -316,7 +316,7 @@ export const invite = {
     },
     groom: {
       kicker: 'Groom',
-      title: "Our Groom Aditya's Reception",
+      title: 'Our Groom Aditya',
       line: "Still hasn't quite mastered wearing the topor straight.",
       cue: 'Part the curtain',
       hatLabel: 'Straighten the topor',
