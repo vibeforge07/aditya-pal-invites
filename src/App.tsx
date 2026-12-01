@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ReactLenis } from 'lenis/react';
 import { Opening } from './sections/Opening';
@@ -17,6 +17,7 @@ import { PaintDefs } from './components/Scene';
 import { MusicPlayer } from './components/MusicPlayer';
 import { LangToggle } from './components/LangToggle';
 import { AutoScroll } from './components/AutoScroll';
+import { LangGate } from './components/LangGate';
 import { useIsDesktop } from './components/Img';
 import { LangProvider } from './lib/lang';
 import { warmUp } from './lib/phoneArt';
@@ -34,6 +35,12 @@ function Scroller({ smooth, children }: { smooth: boolean; children: ReactNode }
 
 export function App() {
   const desktop = useIsDesktop();
+  // the guest picks a language first; then the cover plays and the card starts moving
+  const [started, setStarted] = useState(false);
+  const begin = () => {
+    setStarted(true);
+    window.dispatchEvent(new CustomEvent('gaatchhora:start'));
+  };
   useEffect(warmUp, []);
   useEffect(settleSections, []);
   return (
@@ -41,6 +48,7 @@ export function App() {
       <Scroller smooth={desktop}>
         <MotionConfig reducedMotion="user">
           <PaintDefs />
+          <LangGate open={!started} onPick={begin} />
           <LangToggle />
           <MusicPlayer />
           <AutoScroll />
@@ -49,7 +57,8 @@ export function App() {
           <Prajapati />
           <div className="paper-grain" aria-hidden="true" />
           <main>
-            <Opening />
+            {/* remounted on the pick so its drop-in animation plays in front of the guest */}
+            <Opening key={started ? 'go' : 'wait'} />
             <Groom />
             <Bride />
             <Story />

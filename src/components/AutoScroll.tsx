@@ -44,6 +44,7 @@ export function AutoScroll() {
     let y = 0;
     let active = false;
     let resumeTimer = 0;
+    let ready = false;
 
     const sectionRate = (): number => {
       const mid = window.innerHeight * 0.5;
@@ -80,7 +81,7 @@ export function AutoScroll() {
     };
 
     const start = () => {
-      if (active || !onRef.current) return;
+      if (active || !ready || !onRef.current) return;
       if (window.scrollY >= root.scrollHeight - window.innerHeight - 2) return;
       active = true;
       y = window.scrollY;
@@ -110,11 +111,20 @@ export function AutoScroll() {
       else stop();
     };
     window.addEventListener('gaatchhora:auto', onToggle);
-    const first = window.setTimeout(start, START_DELAY);
+    // nothing moves until the guest has picked a language (LangGate)
+    let first = 0;
+    const onReady = () => {
+      ready = true;
+      window.clearTimeout(resumeTimer);
+      window.clearTimeout(first);
+      first = window.setTimeout(start, START_DELAY);
+    };
+    window.addEventListener('gaatchhora:start', onReady);
 
     return () => {
       stop();
       window.clearTimeout(first);
+      window.removeEventListener('gaatchhora:start', onReady);
       window.clearTimeout(resumeTimer);
       window.removeEventListener('wheel', handOver);
       window.removeEventListener('touchstart', handOver);

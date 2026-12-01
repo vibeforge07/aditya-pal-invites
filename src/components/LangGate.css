@@ -1,0 +1,145 @@
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.lg {
+  --ring: min(118vw, 78svh, 720px);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(255, 248, 231, 0) 40%, rgba(184, 138, 44, 0.16)),
+    var(--cream) url('/img/opening-paper.webp') center / cover no-repeat;
+  text-align: center;
+  touch-action: none;
+}
+
+@media (min-width: 1024px) {
+  .lg {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255, 248, 231, 0) 40%, rgba(184, 138, 44, 0.16)),
+      var(--cream) url('/img/opening-paper-wide.webp') center / cover no-repeat;
+  }
+}
+
+/* the gold alpona turning slowly behind the words */
+.lg-ring {
+  position: absolute;
+  left: calc(50% - var(--ring) / 2);
+  top: calc(50% - var(--ring) / 2);
+  width: var(--ring);
+  height: var(--ring);
+  background: url('/img/alpona-gold.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.lg-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+}
+
+.lg-blessing {
+  font-size: clamp(15px, 3.8vw, 19px);
+  color: var(--maroon);
+  letter-spacing: 0.04em;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 138, 44, 0.4);
+  background: rgba(255, 248, 231, 0.7);
+}
+
+.lg-names {
+  margin-top: clamp(18px, 4svh, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(40px, 11vw, 76px);
+  line-height: 1.15;
+  color: var(--sindoor);
+  text-shadow: 0 1px 0 rgba(255, 236, 190, 0.9);
+}
+
+.lg-names-en {
+  margin-top: 4px;
+  font-family: var(--font-en-script);
+  font-size: 0.62em;
+  color: var(--maroon);
+}
+
+.lg-ask {
+  margin-top: clamp(22px, 5svh, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: clamp(16px, 4vw, 20px);
+  color: var(--ink-soft);
+}
+
+.lg-ask-en {
+  font-family: var(--font-en-body);
+  font-weight: 500;
+  font-size: 1.05em;
+}
+
+.lg-dot {
+  color: var(--gold);
+}
+
+.lg-btns {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lg-btn {
+  min-width: 150px;
+  padding: 14px 30px 15px;
+  border-radius: 999px;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ivory);
+  background: linear-gradient(180deg, #c8202a, var(--sindoor) 60%, #8e0e16);
+  border: 1.5px solid rgba(233, 196, 106, 0.85);
+  box-shadow:
+    0 14px 28px -14px rgba(110, 15, 20, 0.7),
+    inset 0 1px 0 rgba(255, 220, 160, 0.4);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 0.25s var(--ease),
+    box-shadow 0.25s ease;
+}
+
+.lg-btn-bn {
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+.lg-btn-en {
+  font-family: var(--font-en-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lg-btn:hover {
+  scale: 1.04;
+  box-shadow:
+    0 18px 32px -14px rgba(110, 15, 20, 0.8),
+    inset 0 1px 0 rgba(255, 220, 160, 0.5);
+}
+
+.lg-btn:active {
+  scale: 0.97;
+}
